@@ -32,7 +32,7 @@
 		(uuid "998fde87-77ef-494c-91f7-77e114c89617")
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1 1)
 				(thickness 0.15)
 			)
 		)
@@ -44,7 +44,7 @@
 		(uuid "d98c8881-c5d5-459c-81ee-d0a765d97935")
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1 1)
 				(thickness 0.15)
 			)
 		)
@@ -153,7 +153,7 @@
 		(uuid "192588dc-f990-4e32-9cfc-183fb6cf5190")
 	)
 	(embedded_fonts no)
-	(model "${KICAD_LIBRARY}/3D/Keystone/3039.step"
+	(model "${KICAD_LIBRARY}/3D/Keystone/3039.stp"
 		(offset
 			(xyz 0 12.25 8.5)
 		)
