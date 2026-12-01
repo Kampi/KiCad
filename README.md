@@ -356,7 +356,7 @@ Generates the hardware outputs with KiBot in the `kicad10_auto_full` container:
 - **BoM check**: `scripts/python/check-bom.py` compares the generated BoM (CSV and XLSX) with the schematic. The check fails when a fitted component is missing in the BoM, when the BoM lists a component that is not fitted or excluded from the BoM, or when the CSV and the XLSX BoM differ. A failed check is reported as error, but does not stop the pipeline or the release: GitHub shows an error annotation for the step `Check BoM against schematic`, GitLab marks the job `pcb:check_bom` as failed with a warning. The report lists the components that are not expected in the BoM by reason (DNP, test points, mounting holes, ...) and is shown in the job summary (GitLab: `bom_check.md` in the artifact of `pcb:check_bom`). The result is also stored as Markdown checklist `<board>-bom_check.md` next to the BoM, so it is part of the artifact and the release. The checklist contains the automatic checks and the components for the manual review
 - **Document titles**: The title of the schematic PDF is the `PROJECT_NAME` text variable of the root schematic. `hardware/kibot_resources/scripts/set_output_titles.py` sets the titles of the other PDF and HTML results to `<project> - <document>`, so browser tabs show the project. It also replaces the raw `RELEASE_*` variables on the KiRI revision history pages with the text from the changelog. A failed update does not stop the pipeline or the release
 - **Cost analysis**: Runs KiCost with the distributor API keys. Missing keys do not fail the pipeline
-- **Release** (tag pushes only): Updates `CHANGELOG.md` on the main branch, creates the GitHub/GitLab release with the outputs as ZIP file and publishes the outputs to GitHub/GitLab Pages. GitHub Pages is only updated by releases, so it always shows the state of the latest release
+- **Release** (tag pushes only): Updates `CHANGELOG.md` on the main branch, creates the GitHub/GitLab release with the outputs as ZIP file and publishes the outputs to GitHub/GitLab Pages. GitHub Pages is only updated by releases, so it always shows the state of the latest release. A failed deployment to GitHub Pages is repeated once after 60 seconds
 
 **Variants**:
 
@@ -556,7 +556,7 @@ Add the secrets in the repository settings under **Settings > Secrets and variab
 | `FARNELL_KEY` | `hw-pcb.yaml` | Farnell API key for the KiCost price lookup | Optional |
 | `IDF_COMPONENT_REGISTRY_TOKEN` | `fw-esp-component-release.yaml` | Token for the upload to the ESP Component Registry | Required for ESP-IDF components |
 
-`GITHUB_TOKEN` is provided automatically. The workflows use it to push the netlist and the changelog, to create releases and to deploy GitHub Pages. For the Pages deployment set **Settings > Pages > Source** to **GitHub Actions**.
+`GITHUB_TOKEN` is provided automatically. The workflows use it to push the netlist and the changelog, to create releases and to deploy GitHub Pages. For the Pages deployment set **Settings > Pages > Source** to **GitHub Actions** and add the tag rule `[0-9]*.[0-9]*.[0-9]*` in **Settings > Environments > github-pages > Deployment branches and tags**, otherwise GitHub rejects the deployment of a release tag.
 
 ## GitLab CI/CD Variables
 
