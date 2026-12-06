@@ -66,7 +66,7 @@
 			)
 		)
 	)
-	(attr smd)
+	(attr through_hole)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(unlocked yes)

@@ -1,13 +1,13 @@
 (footprint "P410QM"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "f42d4ad2-e560-4375-81ec-a397b25de72f")
+		(uuid "33472017-47ee-4e92-a952-373d41fb883e")
 		(effects
 			(font
 				(size 1 1)
@@ -19,20 +19,7 @@
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "76e94cc2-035a-4dbd-9c9e-d5703a45ef19")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "0384d600-f66a-4530-ba0a-784e83426c26")
+		(uuid "0132164e-bd2e-46ff-ac8c-c030b1c4d506")
 		(effects
 			(font
 				(size 1 1)
@@ -45,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "428b1e7e-3b13-4cdd-81f8-7d46992279f4")
+		(uuid "ccfab5c2-dd1b-4928-8d63-3e9149ebce85")
 		(effects
 			(font
 				(size 1 1)
@@ -58,7 +45,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "3c95aa61-8a7c-410b-99f1-da1e83cc5d21")
+		(uuid "1e5b1da7-867e-4de9-8037-3e3d9b116af0")
 		(effects
 			(font
 				(size 1 1)
@@ -66,7 +53,8 @@
 			)
 		)
 	)
-	(attr smd)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -9.25 -3.65)
 		(end 9.25 3.65)
@@ -74,9 +62,9 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
-		(uuid "9c34cf74-bb8d-407d-8c2f-8a847c881903")
+		(uuid "7482904a-f02d-4183-b9f4-d29fd31b2796")
 	)
 	(fp_rect
 		(start -9.25 -3.65)
@@ -85,15 +73,15 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
-		(uuid "856131b8-8af0-4fe9-a3c1-5dd68ac2a4ed")
+		(uuid "92ab4c63-d54d-4134-a769-540ea734b4ba")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "5d72c14d-632c-458a-8c1d-da83c942c53f")
+		(uuid "ff746af6-bb7f-4efc-931d-7e1d2c8cc5d4")
 		(effects
 			(font
 				(size 1 1)
@@ -107,7 +95,7 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "425910b6-0b9c-4039-80a7-58f52848acc8")
+		(uuid "afc29674-c19c-40d8-a479-cde5b108161c")
 	)
 	(pad "2" thru_hole circle
 		(at 7.6 0)
@@ -115,8 +103,9 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "cf34d2b3-debb-415e-bc2a-56b1f45aed78")
+		(uuid "6f6a34c7-58e3-4684-aa05-d60f6de344f7")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Kemet/P410QM223M300AH101.stp"
 		(offset
 			(xyz -9.23 3.5 0)
