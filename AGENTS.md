@@ -78,9 +78,10 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
   ```
 
   It lists every footprint with `smd` and plated through-hole pads, and every footprint with `through_hole` and no plated
-  through-hole pads. Check each hit against the datasheet of the part. Legitimate hits: thermal vias in an exposed pad and
-  plated retention pegs or shield tabs of SMD connectors. Non-plated holes (`np_thru_hole`, e.g. locating pegs) don't make
-  a part `through_hole`. A hit without any pads is a broken footprint. Fix the others in the footprint, then update the
+  through-hole pads. The `Hardware / Check` pipeline of the template (`scripts/python/check-hardware.py`) runs the
+  same check for the footprints of the generated projects. Check each hit against the datasheet of the part.
+  Legitimate hits: thermal vias in an exposed pad and plated retention pegs or shield tabs of SMD connectors.
+  Non-plated holes (`np_thru_hole`, e.g. locating pegs) don't make a part `through_hole`. A hit without any pads is a broken footprint. Fix the others in the footprint, then update the
   footprint in the boards that use it (`Update Footprints from Library`)
 
 ## Documentation
