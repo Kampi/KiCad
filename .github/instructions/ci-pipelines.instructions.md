@@ -9,6 +9,7 @@ Every pipeline exists for GitHub Actions and GitLab CI. Change both files togeth
 | Pipeline | GitHub Actions | GitLab CI |
 | -------- | -------------- | --------- |
 | PCB (KiBot) | `hw-pcb.yaml` | `pcb.gitlab-ci.yml` |
+| Hardware check | `hw-check.yaml` | `hw-check.gitlab-ci.yml` |
 | Changelog check | `common-changelog.yaml` | `changelog.gitlab-ci.yml` |
 | Documentation | `docs-build.yaml` | `documentation.gitlab-ci.yml` |
 | Code style check (AStyle) | `fw-format.yaml` | `astyle.gitlab-ci.yml` |
@@ -24,6 +25,7 @@ Every pipeline exists for GitHub Actions and GitLab CI. Change both files togeth
 - Restrict `hw-` and `fw-` workflows with `paths` filters to their area. Path filters are not evaluated for tag pushes
 - `hw-pcb.yaml` is not triggered by the main branch. A release is built by its tag, and GitHub Pages is only deployed by tag runs, so it always shows the latest release. Don't add `main` / `master` to its branch triggers
 - `fw-platformio.yaml` and `fw-esp-component.yaml` have no GitLab CI pipeline yet
+- `hw-check.yaml` runs `scripts/python/check-hardware.py`, which implements the footprint checks of the [project guidelines](../../AGENTS.md) (component type) for the generated projects. Keep the rules of the script and of the guidelines in sync
 - Every file starts with the header comment block (Trigger, Function, Variables, Secrets). Keep it up to date
 - Configuration at workflow level: GitHub `env:` in lowercase (`kibot_input_dir`), GitLab `variables:` in uppercase (`KIBOT_INPUT_DIR`). Values set by the init scripts are `${UPPERCASE}` placeholders
 - A value used in several pipelines (e.g. the main branch) must be changed in all GitHub and GitLab files

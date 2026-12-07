@@ -25,6 +25,7 @@
     - [Adding Custom Templates](#adding-custom-templates)
   - [CI/CD Pipelines](#cicd-pipelines)
     - [PCB](#pcb)
+    - [Hardware Check](#hardware-check)
     - [Changelog Check](#changelog-check)
     - [Documentation](#documentation)
     - [Code Style Check](#code-style-check)
@@ -332,6 +333,7 @@ The GitHub Actions workflows are grouped by a prefix in the file name and in the
 | Pipeline | GitHub Actions | GitLab CI |
 | -------- | -------------- | --------- |
 | PCB | `hw-pcb.yaml` | `pcb.gitlab-ci.yml` |
+| Hardware check | `hw-check.yaml` | `hw-check.gitlab-ci.yml` |
 | Changelog check | `common-changelog.yaml` | `changelog.gitlab-ci.yml` |
 | Documentation | `docs-build.yaml` | `documentation.gitlab-ci.yml` |
 | Code style check (AStyle) | `fw-format.yaml` | `astyle.gitlab-ci.yml` |
@@ -374,6 +376,25 @@ Components that are not assembled, but supplied loose with the board (e.g. jumpe
 - **Assembly notes**: A note tells the assembler that the components marked as `Enclosed` are not populated
 
 Don't set `DNP` or `Exclude from bill of materials` for these components, otherwise they are removed from the BoM. A component without a footprint also needs `Exclude from board`. The field name and the value are set by `ASSEMBLY_FIELD` and `ASSEMBLY_ENCLOSED` in `hardware/kibot_yaml/kibot_main.yaml`
+
+### Hardware Check
+
+**Trigger**: Pull/merge requests and pushes to `main` or `master`, `dev` or a development branch `x.y.z_Dev` / `x.y_Dev` that change the hardware directory, the check script or the pipeline file, or manual start
+
+Runs static checks of the KiCad project with `scripts/python/check-hardware.py`. It only needs Python and reads the schematic and the layout directly, so no KiBot run is needed and the result is available within seconds:
+
+- **Component count**: Counts the components of the schematic (placed on the board, fitted, DNP, excluded from the BoM) and the footprints of the layout (assembled SMD and THT parts, top and bottom side, SMD pads, THT solder joints, different footprints, fitted parts by reference prefix)
+- **Schematic / layout**: Every component placed on the board has exactly one footprint with the same reference, footprint, value and DNP state in the layout and vice versa. References must be annotated and unique. Footprints without symbol are accepted when they are marked as `board_only` or are mechanical parts that are excluded from the BoM and the position file (e.g. mounting holes). With the variant `DRAFT` the differences are only reported as warnings, because the layout is not started yet
+- **Component type**: The component type of every footprint of the layout and of the project libraries (`*.pretty` in the hardware directory) must match its pads: `through_hole` needs plated through-hole pads, `smd` must not have them. A wrong type puts the part into the wrong assembly data (position file, ODB++). Plated holes with the number of an SMD pad (thermal vias of an exposed pad) are allowed. A footprint without type that is part of the BoM is reported as warning, because it is missing in the position file
+- **Temporary files**: No KiCad lock, autosave, backup or cache files (`*.lck`, `_autosave-*`, `*-backups/`, `fp-info-cache`) are committed
+
+The job fails on errors. The report is shown in the job summary (GitLab: job log) and uploaded as artifact `hardware-check`. Legitimate hits of the component type check, e.g. plated retention pegs or shield tabs of SMD connectors, are excluded with their references or footprint names in `ignore_type` (GitLab: `HW_CHECK_IGNORE_TYPE`), separated by spaces. Check each hit against the datasheet of the part before you add it.
+
+Run the check locally from the repository root:
+
+```sh
+python3 scripts/python/check-hardware.py -s <board>/<Board>.kicad_sch -p <board>/<Board>.kicad_pcb -r hardware-check.md
+```
 
 ### Changelog Check
 
