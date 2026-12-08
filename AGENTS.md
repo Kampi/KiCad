@@ -81,7 +81,10 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
   through-hole pads. The `Hardware / Check` pipeline of the template (`scripts/python/check-hardware.py`) runs the
   same check for the footprints of the generated projects. Check each hit against the datasheet of the part.
   Legitimate hits: thermal vias in an exposed pad and plated retention pegs or shield tabs of SMD connectors.
-  Non-plated holes (`np_thru_hole`, e.g. locating pegs) don't make a part `through_hole`. A hit without any pads is a broken footprint. Fix the others in the footprint, then update the
+  Non-plated holes (`np_thru_hole`, e.g. locating pegs) don't make a part `through_hole`. A hit without any pads is a broken footprint, unless it is a dummy footprint
+  (`*-Dummy`, e.g. `Hirose.pretty/DF40C100DS04V51-Dummy`): it places a part on the pads of another footprint (e.g. the board
+  connectors on the pads of a module), so the part is in the BoM and the position file. Keep its type `smd` and add it to
+  `ignore_type` / `HW_CHECK_IGNORE_TYPE` of the `Hardware / Check` pipelines of the project. Fix the others in the footprint, then update the
   footprint in the boards that use it (`Update Footprints from Library`)
 
 ## Documentation
