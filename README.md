@@ -545,6 +545,7 @@ The skill stops at the first failing step and reports the error. It never delete
 
 1. **Checks**: Validates the branch name, the project files, the `env` section of `hw-pcb.yaml`, the changelog and the tag
 2. **ERC and DRC**: Runs `kicad-cli sch erc` and `kicad-cli pcb drc` (with schematic parity). Errors abort the release, warnings do not
+   - **Revision text**: `check_revision.py` checks that the hardware revision is on the top or bottom copper (`F.Cu` / `B.Cu`) of the layout: a visible text `${REVISION}` (set to the tag by the release pipeline) or the release version as fixed text. A text on the bottom copper must be mirrored. A fixed older version on the copper (e.g. `Rev 1.0.0`) is reported. Without a correct revision text the release is aborted and the layout is not changed
 3. **Changelog variables**: Sets the free `x.y.z` entries for `RELEASE_TITLE_<version>` and `RELEASE_BODY_<version>` in the KiBot configuration and in the revision history sheet to the release version
 4. **Variant**: Sets `kibot_variant` in `.github/workflows/hw-pcb.yaml` to `CHECKED`
 5. **Commit and push**: Commits `Prepare Release x.y.z` and pushes it to the development branch

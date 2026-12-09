@@ -10607,7 +10607,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "TPS56C230RJER"
+	(symbol "TPS56C230"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -10666,7 +10666,7 @@
 				)
 			)
 		)
-		(symbol "TPS56C230RJER_1_1"
+		(symbol "TPS56C230_1_1"
 			(rectangle
 				(start -10.16 17.78)
 				(end 10.16 -17.78)
