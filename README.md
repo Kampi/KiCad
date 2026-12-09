@@ -367,6 +367,8 @@ Generates the hardware outputs with KiBot in the `kicad10_auto_full` container:
 - `CHECKED`: Full outputs with ERC/DRC. Set by the `create-release` skill
 - `RELEASED`: Full outputs with ERC/DRC, automatically used for version tags
 
+The ERC/DRC settings that differ from the KiCad defaults, the symbol fields read by the outputs and the assembly variants are described in [`hardware/KICAD_SETTINGS.md`](Template-Project/hardware/KICAD_SETTINGS.md) of the template. It is copied into every generated project.
+
 **Enclosed components**:
 
 Components that are not assembled, but supplied loose with the board (e.g. jumpers, screws, spacers, cables), are marked with the value `Enclosed` in the symbol field `assembly`. The project template offers this field for every symbol. Leave it empty for all other components.
@@ -405,6 +407,9 @@ Validates the changelogs of the project. The GitHub workflow checks `<board>/CHA
 - The `## [Unreleased]` section must exist
 - Entries must be grouped under `**Added:**`, `**Changed:**`, `**Fixed:**` or `**Removed:**`
 - Each entry must start with a dash and a space
+- An issue reference that appears more than once in `## [Unreleased]` is reported as warning, but does not fail the check (one issue can have entries in several sections)
+
+The commit-msg hook `scripts/bash/update-changelog.sh` adds an entry for commit messages like `Added: <Message>` with `Closes: #<issue>` to the matching section of `## [Unreleased]` of the hardware changelog (`CHANGELOG_FILE` selects another file). Install it with `ln -s ../../scripts/bash/update-changelog.sh .git/hooks/commit-msg`.
 
 Example:
 
