@@ -1,0 +1,116 @@
+(footprint "IHLP-11"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "0d7a61ef-f0dc-4e5e-8342-e87d09d76f70")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "IHLP-11"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "0254a384-02ba-4fae-b556-6c706089f3c7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "23cb0b1d-65e9-4f26-be58-22348a7f2975")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f6720d98-c2c7-4ff4-b692-f4309a70be9b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -3.35 -3.35)
+		(end 3.35 3.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "5d2c937b-948b-43cf-8032-c53ed23f7632")
+	)
+	(fp_rect
+		(start -3.25 3.25)
+		(end 3.25 -3.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "f41c29a7-5e29-42df-a092-7617549498ca")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "966b2eb1-c33d-44a3-97c7-47d1c1d5796c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.9 0)
+		(size 2.5 3.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d2cb3a4a-0197-4629-998a-008dd46d5eac")
+	)
+	(pad "2" smd rect
+		(at 2.9 0)
+		(size 2.5 3.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2aa007d6-20d4-4383-821a-2adad0603a58")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_LIBRARY}/3D/Vishay/IHLP2525CZER4R7M11.stp"
+		(offset
+			(xyz -1.5 5.25 -2.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
+)
