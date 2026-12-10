@@ -508,7 +508,8 @@ The skill prepares a development branch from any state of the main branch, so th
 4. **Production data**: Removes the production directory (`kibot_output_path` in `hw-pcb.yaml`) with the outputs of the previous release. The netlist XML is kept
 5. **Variant**: Sets `kibot_variant` in `.github/workflows/hw-pcb.yaml` to `PRELIMINARY`
 6. **Changelog variables**: Adds a free `x.y.z` entry for `RELEASE_TITLE_<version>` and `RELEASE_BODY_<version>` to the KiBot configuration and to the revision history sheet. It uses the unused column (`${RELEASE_TITLE_...}`) following the newest release. If all columns of the table are used, the column of the oldest release is replaced
-7. **Commit and push**: Commits `Prepare Development Branch for Release x.y.z` and pushes the branch after a confirmation
+7. **Revision**: Sets the text variable `REVISION` in the project file to `x.y.z_Dev`. The board text `${REVISION}` on the copper shows this value when the layout is opened in KiCad, the pipelines only set it in their own copy
+8. **Commit and push**: Commits `Prepare Development Branch for Release x.y.z` and pushes the branch after a confirmation
 
 The skill is based on the GitHub Actions workflow `hw-pcb.yaml`. It does not change the GitLab CI pipelines.
 
@@ -551,7 +552,7 @@ The skill stops at the first failing step and reports the error. It never delete
 1. **Checks**: Validates the branch name, the project files, the `env` section of `hw-pcb.yaml`, the changelog and the tag
 2. **ERC and DRC**: Runs `kicad-cli sch erc` and `kicad-cli pcb drc` (with schematic parity). Errors abort the release, warnings do not
    - **Revision text**: `check_revision.py` checks that the hardware revision is on the top or bottom copper (`F.Cu` / `B.Cu`) of the layout: a visible text `${REVISION}` (set to the tag by the release pipeline) or the release version as fixed text. A text on the bottom copper must be mirrored. A fixed older version on the copper (e.g. `Rev 1.0.0`) is reported. Without a correct revision text the release is aborted and the layout is not changed
-3. **Changelog variables**: Sets the free `x.y.z` entries for `RELEASE_TITLE_<version>` and `RELEASE_BODY_<version>` in the KiBot configuration and in the revision history sheet to the release version
+3. **Changelog variables and revision**: Sets the free `x.y.z` entries for `RELEASE_TITLE_<version>` and `RELEASE_BODY_<version>` in the KiBot configuration and in the revision history sheet to the release version. Sets the text variable `REVISION` in the project file to the release version, so the layout in the repository shows the released revision on the copper, and checks it with `check_revision.py --project`
 4. **Variant**: Sets `kibot_variant` in `.github/workflows/hw-pcb.yaml` to `CHECKED`
 5. **Commit and push**: Commits `Prepare Release x.y.z` and pushes it to the development branch
 6. **KiBot pipeline**: Waits for the `Hardware / PCB Data` workflow of the commit with `gh run watch`
@@ -567,6 +568,7 @@ The skill stops at the first failing step and reports the error. It never delete
 | ---- | ------ |
 | `<board>/kibot_yaml/kibot_pre_set_text_variables.yaml` | Changelog variables of the release version |
 | `<board>/Revision History.kicad_sch` | Changelog variables in the revision history table |
+| `<board>/<board>.kicad_pro` | Text variable `REVISION` set to the release version |
 | `.github/workflows/hw-pcb.yaml` | `kibot_variant` set to `CHECKED` |
 | `release-checks/<version>.md` | Review of the pipeline run with all findings (new file) |
 
