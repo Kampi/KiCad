@@ -1,7 +1,7 @@
 (footprint "UDFN-6"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "DFN6 3*3 MM, 0.95 PITCH; CASE 506AH-01 (see ON Semiconductor 506AH.PDF)")
 	(tags "DFN 0.95")
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "c6f075cf-5570-459f-8527-3c236f8a2894")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -1.4 -1.1)
 		(end 1.4 1.1)
@@ -71,7 +60,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "2ef1e6ad-3ac8-42f9-8197-9c4681c57162")
 	)
@@ -122,7 +111,7 @@
 			(width 0.2)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "3e57b728-64e6-4470-8f27-a43c0dd85050")
 	)
@@ -140,39 +129,40 @@
 	(pad "1" smd rect
 		(at -0.85 -0.65)
 		(size 1.05 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "3934cdea-42c8-4ab1-b1be-2c4978ab08ae")
 	)
 	(pad "2" smd rect
 		(at -0.85 0)
 		(size 1.05 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "d0dfd7c1-401d-4f64-8463-f4c0813ac28f")
 	)
 	(pad "3" smd rect
 		(at -0.85 0.65)
 		(size 1.05 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "23e66461-bcf2-4335-93c2-5c91dfd00187")
 	)
 	(pad "4" smd rect
 		(at 0.85 0.65)
 		(size 1.05 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "dd2f6b13-9e35-4a67-90ac-cf0d1ea34e5a")
 	)
 	(pad "5" smd rect
 		(at 0.85 0)
 		(size 1.05 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "3559e287-424e-4397-b080-77c7ba6f395b")
 	)
 	(pad "6" smd rect
 		(at 0.85 -0.65)
 		(size 1.05 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "e6521bef-4109-48f7-8b88-4121b0468927")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Packages/QFN-6L.stp"
 		(offset
 			(xyz 0 0 0)

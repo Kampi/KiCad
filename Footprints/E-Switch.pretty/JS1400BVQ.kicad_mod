@@ -1,7 +1,7 @@
 (footprint "JS1400BVQ"
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "JS1400BVQ-2")
 	(tags "Switch")
@@ -18,7 +18,7 @@
 	)
 	(property "Value" "JS1400BVQ"
 		(at 0 0 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(hide yes)
 		(uuid "d21497c9-a943-450d-a816-bfbf4633a00e")
 		(effects
@@ -53,6 +53,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -6 -5.95)
 		(end 6 -5.95)
@@ -194,10 +195,11 @@
 		(layer "F.Fab")
 		(uuid "024f5537-bdd2-4d94-8d4c-78f8e10909ad")
 	)
-	(fp_text user "${REFERENCE}"
-		(at 0 0 0)
+	(fp_text user "A"
+		(at -2 -2 0)
+		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "1009456b-10ff-4303-91b2-5301c6e983dd")
+		(uuid "80960d23-a70b-4895-b24e-98e2a5106155")
 		(effects
 			(font
 				(size 1 1)
@@ -217,11 +219,10 @@
 			)
 		)
 	)
-	(fp_text user "D"
-		(at 2 2 0)
-		(unlocked yes)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "57b1dfd9-ff95-4b70-89b2-1ae80da6660b")
+		(uuid "1009456b-10ff-4303-91b2-5301c6e983dd")
 		(effects
 			(font
 				(size 1 1)
@@ -241,11 +242,11 @@
 			)
 		)
 	)
-	(fp_text user "A"
-		(at -2 -2 0)
+	(fp_text user "D"
+		(at 2 2 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "80960d23-a70b-4895-b24e-98e2a5106155")
+		(uuid "57b1dfd9-ff95-4b70-89b2-1ae80da6660b")
 		(effects
 			(font
 				(size 1 1)

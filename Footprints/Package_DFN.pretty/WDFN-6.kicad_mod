@@ -1,7 +1,7 @@
 (footprint "WDFN-6"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "053c58a2-559f-4ccc-9f56-fa0930735478")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -1 -1.2)
 		(end 1 1.2)
@@ -71,7 +60,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "1e5463fb-a087-45cc-bda4-68bdeaa56183")
 	)
@@ -122,7 +111,7 @@
 			(width 0.2)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "12481f4a-71b0-43a4-a69b-bc048ed999f0")
 	)
@@ -138,49 +127,6 @@
 			)
 		)
 	)
-	(pad "1" smd rect
-		(at -0.65 0.925)
-		(size 0.4 0.45)
-		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "c2e901e5-a4cd-4374-af38-0566255ecbea")
-	)
-	(pad "2" smd rect
-		(at 0 0.925)
-		(size 0.4 0.45)
-		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "6579642b-a152-47f7-af0e-0d8866bdfcb8")
-	)
-	(pad "3" smd rect
-		(at 0.65 0.925)
-		(size 0.4 0.45)
-		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "578f33ff-8d12-4136-bb61-e55b7655fa5b")
-	)
-	(pad "4" smd rect
-		(at 0.65 -0.925)
-		(size 0.4 0.45)
-		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "fd693e1b-ee8d-4a26-aae0-561ba4b09a82")
-	)
-	(pad "5" smd rect
-		(at 0 -0.925)
-		(size 0.4 0.45)
-		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "c1b73b2b-a0dd-4b0e-8d3d-c3beea420b93")
-	)
-	(pad "6" smd rect
-		(at -0.65 -0.925)
-		(size 0.4 0.45)
-		(layers "F.Cu" "F.Paste" "F.Mask")
-		(uuid "978f967d-6cc0-4f07-b852-e2800feefa07")
-	)
-	(pad "7" smd rect
-		(at 0 0)
-		(size 1.6 1)
-		(layers "F.Cu" "F.Mask")
-		(thermal_bridge_angle 45)
-		(uuid "bd6718fe-f608-4e87-8971-3882fcd1f4ee")
-	)
 	(pad "" smd roundrect
 		(at -0.41 0)
 		(size 0.64 0.74)
@@ -195,7 +141,51 @@
 		(roundrect_rratio 0.25)
 		(uuid "d83dab9d-20de-4ef4-a0dd-5d966139805d")
 	)
-	(model "${KICAD_LIBRARY}/3D/Packages/DFN-6.step"
+	(pad "1" smd rect
+		(at -0.65 0.925)
+		(size 0.4 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c2e901e5-a4cd-4374-af38-0566255ecbea")
+	)
+	(pad "2" smd rect
+		(at 0 0.925)
+		(size 0.4 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "6579642b-a152-47f7-af0e-0d8866bdfcb8")
+	)
+	(pad "3" smd rect
+		(at 0.65 0.925)
+		(size 0.4 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "578f33ff-8d12-4136-bb61-e55b7655fa5b")
+	)
+	(pad "4" smd rect
+		(at 0.65 -0.925)
+		(size 0.4 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "fd693e1b-ee8d-4a26-aae0-561ba4b09a82")
+	)
+	(pad "5" smd rect
+		(at 0 -0.925)
+		(size 0.4 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c1b73b2b-a0dd-4b0e-8d3d-c3beea420b93")
+	)
+	(pad "6" smd rect
+		(at -0.65 -0.925)
+		(size 0.4 0.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "978f967d-6cc0-4f07-b852-e2800feefa07")
+	)
+	(pad "7" smd rect
+		(at 0 0)
+		(size 1.6 1)
+		(layers "F.Cu" "F.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "bd6718fe-f608-4e87-8971-3882fcd1f4ee")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_LIBRARY}/3D/Packages/DFN-6.stp"
 		(offset
 			(xyz 0 0 0)
 		)

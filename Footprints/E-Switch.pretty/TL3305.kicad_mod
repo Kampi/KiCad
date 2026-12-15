@@ -1,7 +1,7 @@
 (footprint "TL3305"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -20,19 +20,6 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "a9f2d563-a704-44e6-8c9f-a54f25cd9cca")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "40e9a77e-1675-4ec0-bb6f-3d821246f41d")
 		(effects
 			(font
 				(size 1 1)
@@ -67,6 +54,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -4.4 -2.3)
 		(end 4.4 2.3)
@@ -74,7 +62,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "d2331829-28a7-4f12-b014-1fa49f6de56f")
 	)
@@ -85,7 +73,7 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "d2801289-b1c4-405f-8b7a-f9350680a5cd")
 	)
@@ -96,7 +84,7 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "0742801e-92a2-4d75-94e9-bf0fe3214ff0")
 	)
@@ -115,31 +103,32 @@
 	(pad "1" smd rect
 		(at -3.7 1.65)
 		(size 1.4 1.1)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "7ece889a-f97c-4b1c-8bc8-851225a774d4")
 	)
 	(pad "2" smd rect
 		(at 3.7 1.65)
 		(size 1.4 1.1)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "8fb95e98-8bc5-4c3d-8f6e-a269389f3600")
 	)
 	(pad "3" smd rect
 		(at -3.7 -1.65)
 		(size 1.4 1.1)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "24aa0599-5d59-44dd-9fe8-888b363de310")
 	)
 	(pad "4" smd rect
 		(at 3.7 -1.65)
 		(size 1.4 1.1)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "7caf2d57-0ca4-48dc-952b-823ba2835b59")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/E-Switch/TL3305.stp"
 		(offset
 			(xyz 0 0 0)

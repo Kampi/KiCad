@@ -17,7 +17,7 @@
 	)
 	(property "Value" "9774030151R"
 		(at 0 0 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(hide yes)
 		(uuid "189748ae-76cf-45d3-82a0-f7fe00c52622")
 		(effects

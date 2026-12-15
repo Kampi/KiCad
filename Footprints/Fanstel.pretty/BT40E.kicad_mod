@@ -50,6 +50,7 @@
 			)
 		)
 	)
+	(attr smd)
 	(solder_mask_margin 0.1016)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line

@@ -1,7 +1,7 @@
 (footprint "43633303381_NoMountingPads"
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(tags "Switch")
 	(property "Reference" "S**"
@@ -17,7 +17,7 @@
 	)
 	(property "Value" "43633303381_NoMountingPads"
 		(at 0 0.063 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(hide yes)
 		(uuid "568c0cae-b939-4d23-8c47-f464ee43d500")
 		(effects
@@ -51,7 +51,8 @@
 			)
 		)
 	)
-	(attr through_hole)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -2.6 -2.1)
 		(end 2.6 -2.1)

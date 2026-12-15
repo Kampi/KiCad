@@ -1,7 +1,7 @@
 (footprint "Bourns_3386P_Vertical"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Potentiometer, vertical, Bourns 3386P")
 	(tags "Potentiometer vertical Bourns 3386P")
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "534639e4-b058-4313-a180-8f4c27c4f4f1")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -4.775 -7.3)
 		(end 4.75 2.225)
@@ -71,7 +60,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "3593dda2-d4d3-45ca-a4a5-7a5aaacbbaa6")
 	)
@@ -142,7 +131,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "1e9c35d5-d53d-4aaf-b3b3-b17e37413768")
 	)
@@ -181,6 +170,7 @@
 		(remove_unused_layers no)
 		(uuid "752df593-932a-4d0e-ace3-328882b7545a")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/R_Potentiometer/Bourns/3386-T.stp"
 		(offset
 			(xyz -0.75 2.5 5)

@@ -1,7 +1,7 @@
 (footprint "BAC05Sxx"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "ACDC-Converter, Murata, 5W, ClassB, https://www.murata.com/products/productdata/8809982558238/KAC-BAC05.pdf")
 	(tags "switching power supply tht")
@@ -25,19 +25,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at -10.16 -10.16 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "d7d9eb59-f53b-4a92-bcda-4fd3597412cc")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -69,6 +56,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -12.95 -12.95)
 		(end 12.95 12.95)
@@ -76,7 +64,7 @@
 			(width 0.05)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "8cbc80f0-ade2-43a8-b093-74bd5b5e2a75")
 	)
@@ -195,7 +183,7 @@
 		(uuid "ce4d26e5-757a-42f5-9621-3b4b36a83c2d")
 	)
 	(fp_text user "Isolation barrier"
-		(at 1.79 -0.6 -90)
+		(at 1.79 -0.6 270)
 		(unlocked yes)
 		(layer "Cmts.User")
 		(uuid "166d2b0c-6680-426f-bd3b-c96358bca934")
@@ -260,9 +248,12 @@
 		(uuid "c03dd006-97ba-4876-86b0-15aef4ddefe9")
 	)
 	(zone
-		(net 0)
-		(net_name "")
-		(layers "*.Cu")
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu" "In5.Cu" "In6.Cu"
+			"In7.Cu" "In8.Cu" "In9.Cu" "In10.Cu" "In11.Cu" "In12.Cu" "In13.Cu" "In14.Cu"
+			"In15.Cu" "In16.Cu" "In17.Cu" "In18.Cu" "In19.Cu" "In20.Cu" "In21.Cu"
+			"In22.Cu" "In23.Cu" "In24.Cu" "In25.Cu" "In26.Cu" "In27.Cu" "In28.Cu"
+			"In29.Cu" "In30.Cu"
+		)
 		(uuid "45e2d9c9-3384-4c0d-9318-16cf44454b58")
 		(name "Isolation barrier")
 		(hatch full 0.508)
@@ -270,7 +261,6 @@
 			(clearance 0)
 		)
 		(min_thickness 0.254)
-		(filled_areas_thickness no)
 		(keepout
 			(tracks not_allowed)
 			(vias not_allowed)
@@ -278,9 +268,14 @@
 			(copperpour not_allowed)
 			(footprints not_allowed)
 		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
 		(fill
 			(thermal_gap 0.508)
 			(thermal_bridge_width 0.508)
+			(island_removal_mode 0)
 		)
 		(polygon
 			(pts
@@ -292,7 +287,8 @@
 			)
 		)
 	)
-	(model "${KICAD10_3DMODEL_DIR}/Converter_ACDC.3dshapes/Converter_ACDC_Murata_BAC05SxxDC_THT.wrl"
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Converter_ACDC.3dshapes/Converter_ACDC_Murata_BAC05SxxDC_THT.step"
 		(offset
 			(xyz -10.5 10 0)
 		)

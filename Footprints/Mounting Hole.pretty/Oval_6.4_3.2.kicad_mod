@@ -1,10 +1,64 @@
-(module Oval_6.4_3.2 (layer F.Cu) (tedit 5F02B257)
-  (descr Oval_6.4_3.2)
-  (fp_text reference REF** (at 0 0.5) (layer F.SilkS) hide
-    (effects (font (size 1 1) (thickness 0.15)))
-  )
-  (fp_text value Oval_6.4_3.2 (at 0 -0.5) (layer F.Fab) hide
-    (effects (font (size 1 1) (thickness 0.15)))
-  )
-  (pad "" thru_hole oval (at 0 0) (size 6.4 3.2) (drill oval 6.4 3.2) (layers *.Cu *.Mask))
+(footprint "Oval_6.4_3.2"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Oval_6.4_3.2")
+	(property "Reference" "REF**"
+		(at 0 0.5 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "5c4e5ade-8e52-4576-b92a-d934b7a90679")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Oval_6.4_3.2"
+		(at 0 -0.5 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7905c7eb-1aef-4d9f-9ab2-aa893d8caee4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4b565b03-cc66-46c9-a594-83e378b5b874")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ba42e119-7981-49af-a731-e611c823973e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(pad "" thru_hole oval
+		(at 0 0)
+		(size 6.4 3.2)
+		(drill oval 6.4 3.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ce867e11-aacc-4c4e-99c5-1dff85c6f7c8")
+	)
+	(embedded_fonts no)
 )

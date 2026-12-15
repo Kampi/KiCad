@@ -1,7 +1,7 @@
 (footprint "TMPW 25"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -21,18 +21,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "305ed8cd-146e-4c0c-8a3a-f12e872ebed9")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -62,6 +50,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -26.25 13.75)
 		(end -26.25 -13.75)
@@ -109,7 +98,7 @@
 			(width 0.2)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.SilkS")
 		(uuid "a4bfd35d-f8a3-4eb8-bb0d-fa369cad9268")
 	)
@@ -200,7 +189,7 @@
 			(width 0.2)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "2e4f0168-75a9-4f71-8f50-1fde70974a78")
 	)
@@ -247,7 +236,8 @@
 		(solder_mask_margin 0.102)
 		(uuid "d0ddb2b4-fa5d-402f-91aa-a88e614d28ea")
 	)
-	(model "${KICAD_HOREICH_DIR}/KiCAD_3DModels/HOREICH/TMPW_25-124.stp"
+	(embedded_fonts no)
+	(model "${KICAD_LIBRARY}/3D/Traco Power/TMPW 25.stp"
 		(offset
 			(xyz 26.25 13.75 0)
 		)

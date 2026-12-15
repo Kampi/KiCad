@@ -1,7 +1,7 @@
 (footprint "G6QE"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(tags "G6QE-1A DC12 ")
 	(property "Reference" "REF**"
@@ -16,7 +16,7 @@
 			)
 		)
 	)
-	(property "Value" "RELAY_G6QE-1A_OMR"
+	(property "Value" "G6QE"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
@@ -24,18 +24,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 5.875 -11.875 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "47d48866-0688-4971-a802-cff56edf013f")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -65,6 +53,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -8 -15.25)
 		(end 8 -15.25)
@@ -152,7 +141,7 @@
 			(width 0.0254)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "d4933856-7cb1-4113-9e5e-33883d334f97")
 	)
@@ -200,6 +189,7 @@
 		(remove_unused_layers no)
 		(uuid "bfedc9e0-08b6-4d0e-9d03-f163898c6f2e")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Omron/G6QE.stp"
 		(offset
 			(xyz 0 12 0)

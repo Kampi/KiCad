@@ -8,7 +8,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "IC104"
+		(property "Reference" "IC"
 			(at -19.685 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -572,7 +572,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.nordicsemi.com/bundle/ps_npm1100/page/keyfeatures_html5.html"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1094,7 +1094,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_BGA:WLCSP-35_3.1x2.4mm_P0.42mm"
+		(property "Footprint" "Package_BGA_Kampi:WLCSP-35_3.1x2.4mm_P0.42mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1491,25 +1491,6 @@
 				)
 			)
 			(pin passive line
-				(at 0 -38.1 90)
-				(length 2.54)
-				(hide yes)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "A7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
 				(at 33.02 16.51 180)
 				(length 2.54)
 				(name "PVSS1"
@@ -1757,25 +1738,6 @@
 					)
 				)
 				(number "E5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 0 -38.1 90)
-				(length 2.54)
-				(hide yes)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "E7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2524,7 +2486,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://docs.nordicsemi.com/bundle/ps_nrf52832/page/keyfeatures_html5.html"
 			(at 1.27 0 0)
 			(show_name no)
 			(do_not_autoplace no)

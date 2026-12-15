@@ -8,7 +8,7 @@
 		(on_board no)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "J"
+		(property "Reference" "JP"
 			(at -1.524 3.556 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61,7 +61,7 @@
 				)
 			)
 		)
-		(property "manf" " Würth Elektronik"
+		(property "manf" "Würth Elektronik"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -174,7 +174,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "Module"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -245,7 +245,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "H909"
+		(property "Reference" "H"
 			(at 2.54 1.2701 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -407,7 +407,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "H1402"
+		(property "Reference" "H"
 			(at 0 4.064 0)
 			(show_name no)
 			(do_not_autoplace no)

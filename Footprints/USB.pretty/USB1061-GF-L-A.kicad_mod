@@ -1,7 +1,7 @@
 (footprint "USB1061-GF-L-A"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -20,19 +20,6 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "67143186-769b-412a-b556-c61337b3dab6")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0.05 -0.1 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "bfadcf5c-f597-499c-b34d-a4bf6728133a")
 		(effects
 			(font
 				(size 1 1)
@@ -67,6 +54,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_circle
 		(center 4.826 -2.921)
 		(end 5.019441 -2.921)
@@ -74,7 +62,7 @@
 			(width 0.4)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.SilkS")
 		(uuid "a613187c-962b-428f-8768-24fc10821c2c")
 	)
@@ -210,28 +198,28 @@
 	(pad "1" smd rect
 		(at 3.5 -2.75)
 		(size 1.2 2.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
 		(uuid "784804d3-c400-45c5-91c7-4cb87dba439e")
 	)
 	(pad "2" smd rect
 		(at 1 -2.75)
 		(size 1.2 2.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
 		(uuid "18b19ac2-7021-4ecb-a445-2c1fc2051fb9")
 	)
 	(pad "3" smd rect
 		(at -1 -2.75)
 		(size 1.2 2.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
 		(uuid "5665bb13-8da6-4876-a8ef-9d28a928dc54")
 	)
 	(pad "4" smd rect
 		(at -3.5 -2.75)
 		(size 1.2 2.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
 		(uuid "d3edea4b-b6ae-41bb-92e4-00c9be91822c")
 	)
@@ -253,6 +241,7 @@
 		(thermal_bridge_angle 45)
 		(uuid "42a95492-6183-4182-8fa7-98d6da9bcef7")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Connector_USB/GCT/USB1061-GF-L-A.stp"
 		(offset
 			(xyz 0 0 0)

@@ -7,7 +7,7 @@
 	(tags "Connector")
 	(property "Reference" "X**"
 		(at 0 0 0)
-		(layer "F.Fab")
+		(layer "F.SilkS")
 		(uuid "7db20cd7-1fb6-4ae6-9813-5f5367092c54")
 		(effects
 			(font
@@ -18,7 +18,7 @@
 	)
 	(property "Value" "USB412003C"
 		(at 0 0 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(hide yes)
 		(uuid "c715a362-2ac8-40c5-b705-9a34a23bdcca")
 		(effects

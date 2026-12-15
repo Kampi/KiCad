@@ -263,7 +263,7 @@
 						)
 					)
 				)
-				(number "THERMAL"
+				(number "11"
 					(effects
 						(font
 							(size 0 0)
@@ -3825,7 +3825,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "T"
+		(property "Reference" "Q"
 			(at 5.08 1.905 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3847,7 +3847,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TexasInstruments:PICOSTAR-3"
+		(property "Footprint" "Texas Instruments:PICOSTAR-3"
 			(at -6.35 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4128,7 +4128,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "T"
+		(property "Reference" "Q"
 			(at 5.08 1.905 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4150,7 +4150,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TexasInstruments:PICOSTAR-3"
+		(property "Footprint" "Texas Instruments:PICOSTAR-3"
 			(at -6.35 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5406,7 +5406,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "DRV2603RUNT"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6104,7 +6104,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "D1401"
+		(property "Reference" "D"
 			(at 6.35 1.2701 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8910,6 +8910,24 @@
 					)
 				)
 			)
+			(pin input line
+				(at -10.16 -6.35 0)
+				(length 2.54)
+				(name "STB"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 		)
 		(embedded_fonts no)
 	)
@@ -10927,7 +10945,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias"
+		(property "Footprint" "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11178,7 +11196,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_QFN_Kampi:VQFN-HR-20"
+		(property "Footprint" "Package_QFN:VQFN-HR-20"
 			(at 26.67 -84.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11630,7 +11648,7 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "TPS61023DRLT"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11651,7 +11669,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61023.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13097,7 +13115,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "IC?"
+		(property "Reference" "IC"
 			(at -6.35 11.43 0)
 			(show_name no)
 			(do_not_autoplace no)

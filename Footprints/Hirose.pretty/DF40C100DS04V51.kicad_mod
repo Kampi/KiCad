@@ -18,7 +18,7 @@
 	)
 	(property "Value" "DF40C100DS04V51"
 		(at 0 0 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(hide yes)
 		(uuid "8c03a01a-57c6-4b6d-b0e4-376a8253c722")
 		(effects

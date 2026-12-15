@@ -1,7 +1,7 @@
 (footprint "Schurter_SMS"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -21,18 +21,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "929fbd34-3534-4157-8c89-8e4029b63ae1")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -62,6 +50,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -7.95 -5.7)
 		(end 7.95 -5.7)
@@ -156,27 +145,28 @@
 	(pad "1" smd rect
 		(at -5 -3.75)
 		(size 3 2)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "8cc4cf28-2fc6-419d-8821-a256a288e9c7")
 	)
 	(pad "2" smd rect
 		(at -5 3.75)
 		(size 3 2)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "d2b69418-9302-43ad-92bf-01d22aca5a57")
 	)
 	(pad "3" smd rect
 		(at 5 3.75)
 		(size 3 2)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "af4fdb1d-5c43-42d3-86c0-fbf197efb3da")
 	)
 	(pad "4" smd rect
 		(at 5 -3.75)
 		(size 3 2)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "a4b30ff2-8527-425f-ad27-df13089cf059")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Switches/Schurter/1241.1613.stp"
 		(offset
 			(xyz 0 0 0)

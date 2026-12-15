@@ -1,7 +1,7 @@
 (footprint "8FM-PP-0NNN-02-146"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -21,18 +21,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "5fcdebc7-3a54-4569-9d50-6679d54d96d2")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -62,6 +50,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -7.62 -3.2)
 		(end 7.62 -3.2)
@@ -105,39 +94,40 @@
 	(pad "1" smd rect
 		(at -6.35 0)
 		(size 1.8 6.4)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "da821b8a-0847-482a-91f2-997764afe97e")
 	)
 	(pad "2" smd rect
 		(at -3.81 0)
 		(size 1.8 6.4)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "71a7e5f0-5add-4750-97fe-e09c4269532d")
 	)
 	(pad "3" smd rect
 		(at -1.27 0)
 		(size 1.8 6.4)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "59e0b129-f15d-4e29-b0c0-167ed37c4241")
 	)
 	(pad "4" smd rect
 		(at 1.27 0)
 		(size 1.8 6.4)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "ffa3ccfb-88e3-4c79-a874-906103fb2adf")
 	)
 	(pad "5" smd rect
 		(at 3.81 0)
 		(size 1.8 6.4)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "afca887c-be77-4ca3-bfce-40f714988798")
 	)
 	(pad "6" smd rect
 		(at 6.35 0)
 		(size 1.8 6.4)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "017f6151-ac42-4508-85f2-aabf8c5af4be")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Connector_254/preci-dip/8fm-38-0006-02-146.stp"
 		(offset
 			(xyz 0 0.7 0.8)

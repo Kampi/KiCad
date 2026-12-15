@@ -1,7 +1,7 @@
 (footprint "CMR-12062S-67"
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -50,6 +50,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -6.4 -3.25)
 		(end 6.4 -3.25)
@@ -130,11 +131,10 @@
 		(layer "F.Fab")
 		(uuid "b2d54275-9b61-4ca2-bab4-8891fd26a8cd")
 	)
-	(fp_text user "${REFERENCE}"
-		(at 0 0 0)
-		(unlocked yes)
+	(fp_text user "+"
+		(at -4.2 1 0)
 		(layer "F.Fab")
-		(uuid "1eb4684c-6079-4bea-80cb-3266f71a394b")
+		(uuid "8fc80205-ed1a-4f6c-bae2-cb32d948f44b")
 		(effects
 			(font
 				(size 1 1)
@@ -142,10 +142,11 @@
 			)
 		)
 	)
-	(fp_text user "+"
-		(at -4.2 1 0)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "8fc80205-ed1a-4f6c-bae2-cb32d948f44b")
+		(uuid "1eb4684c-6079-4bea-80cb-3266f71a394b")
 		(effects
 			(font
 				(size 1 1)

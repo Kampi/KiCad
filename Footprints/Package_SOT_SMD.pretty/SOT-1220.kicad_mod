@@ -1,7 +1,7 @@
 (footprint "SOT-1220"
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -56,6 +56,7 @@
 	(solder_mask_margin 0.05)
 	(solder_paste_margin_ratio -0)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -1.05 -1.05)
 		(end 1.05 1.05)
@@ -100,6 +101,13 @@
 				(thickness 0.15)
 			)
 		)
+	)
+	(pad "" smd roundrect
+		(at 0 0.285)
+		(size 0.93 0.85)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "8136aa62-8f4f-4d74-9c7d-0168168ba035")
 	)
 	(pad "1" smd rect
 		(at -0.935 -0.65)
@@ -156,13 +164,6 @@
 		(layers "F.Cu" "F.Mask")
 		(thermal_bridge_angle 45)
 		(uuid "bbd1f1c8-e033-4ff8-bccd-8365415ec972")
-	)
-	(pad "" smd roundrect
-		(at 0 0.285)
-		(size 0.93 0.85)
-		(layers "F.Paste")
-		(roundrect_rratio 0.25)
-		(uuid "8136aa62-8f4f-4d74-9c7d-0168168ba035")
 	)
 	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Packages/SOT-1220.stp"

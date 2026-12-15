@@ -1,7 +1,7 @@
 (footprint "RD90_LZH0230529-004_DJ-5PIN_PH2_54"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "84775023-dd73-49dd-a14f-293f6295d045")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -12 -2.8)
 		(end 12 2.8)
@@ -71,7 +60,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "b170b470-f487-4a13-aa3f-2fc755cbbb08")
 	)
@@ -124,7 +113,7 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "9cfa397d-7cda-4bab-be10-a96c2f0e698a")
 	)
@@ -135,15 +124,15 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "b92fc124-ea9f-45c8-8d93-a2841f682bf6")
 	)
-	(fp_text user "S"
-		(at 9.1 0 0)
+	(fp_text user "N"
+		(at -9 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "57b6cad4-9047-4f44-8f01-01544343549d")
+		(uuid "b30b48d6-641a-4bab-9279-fd1559fa22fc")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -164,11 +153,11 @@
 			)
 		)
 	)
-	(fp_text user "N"
-		(at -9 0 0)
+	(fp_text user "S"
+		(at 9.1 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "b30b48d6-641a-4bab-9279-fd1559fa22fc")
+		(uuid "57b6cad4-9047-4f44-8f01-01544343549d")
 		(effects
 			(font
 				(size 1.5 1.5)
@@ -217,6 +206,7 @@
 		(remove_unused_layers no)
 		(uuid "b9aa4d9e-8d00-4abc-a257-9f96065727ae")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Pomagtor/RD90_LZH0230529-004_DJ-5PIN_PH2_54.stp"
 		(offset
 			(xyz 0 0 1.5)

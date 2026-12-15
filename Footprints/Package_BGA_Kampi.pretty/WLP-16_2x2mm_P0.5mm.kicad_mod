@@ -1,7 +1,7 @@
 (footprint "WLP-16_2x2mm_P0.5mm"
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -55,6 +55,7 @@
 	)
 	(solder_mask_margin 0.05)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -1.1 -1.1)
 		(end -0.8 -1.1)
@@ -277,7 +278,7 @@
 		(uuid "a4a7ea99-cfa6-4ed5-8b88-9a9c41453d08")
 	)
 	(embedded_fonts no)
-	(model "${KICAD_LIBRARY}/3D/Packages/WLCSP-16_2x2_0.5mm.stp"
+	(model "${KICAD_LIBRARY}/3D/Packages/WLCSP-16_2x2mm_P0.5mm.stp"
 		(offset
 			(xyz 0 0 0)
 		)

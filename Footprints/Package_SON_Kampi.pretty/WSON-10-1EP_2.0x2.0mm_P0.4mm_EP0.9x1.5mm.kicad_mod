@@ -1,7 +1,7 @@
 (footprint "WSON-10-1EP_2.0x2.0mm_P0.4mm_EP0.9x1.5mm"
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "WSON, 10 Pin")
 	(property "Reference" "REF**"
@@ -51,6 +51,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -1.45 -1.25)
 		(end 1.45 1.25)
@@ -122,6 +123,13 @@
 				(thickness 0.15)
 			)
 		)
+	)
+	(pad "" smd roundrect
+		(at 0 0)
+		(size 0.75 0.4)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "4b8a75dd-b423-4b83-b6e4-398939136c3e")
 	)
 	(pad "1" smd rect
 		(at -1.05 -0.8)
@@ -197,13 +205,6 @@
 		(size 0.9 1.5)
 		(layers "F.Cu" "F.Mask")
 		(uuid "305c305f-a47d-4361-85bc-49aa036631da")
-	)
-	(pad "" smd roundrect
-		(at 0 0)
-		(size 0.75 0.4)
-		(layers "F.Paste")
-		(roundrect_rratio 0.25)
-		(uuid "4b8a75dd-b423-4b83-b6e4-398939136c3e")
 	)
 	(pad "11" thru_hole circle
 		(at 0 0.5)

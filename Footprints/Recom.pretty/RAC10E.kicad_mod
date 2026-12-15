@@ -1,7 +1,7 @@
 (footprint "RAC10E"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -21,18 +21,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "52026611-3e6a-4b35-94e5-22f486b52081")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -62,6 +50,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -22.85 -12.7)
 		(end 22.85 -12.7)
@@ -189,6 +178,7 @@
 		(solder_mask_margin 0.102)
 		(uuid "0deba554-42e2-4804-894b-e92ae9ec64ea")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/RECOM/RAC10E-SK_277.stp"
 		(offset
 			(xyz -21 11 16.5)

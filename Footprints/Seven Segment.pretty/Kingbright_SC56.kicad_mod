@@ -1,7 +1,7 @@
 (footprint "Kingbright_SC56"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -21,18 +21,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "c0101c32-8b6d-415e-9b7d-a4d30833c21a")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -62,6 +50,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -6.35 -9.525)
 		(end 6.35 -9.525)
@@ -149,7 +138,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "30fa6055-4ae6-4a7f-aa5a-6e725c4a2898")
 	)
@@ -244,6 +233,7 @@
 		(remove_unused_layers no)
 		(uuid "ab3b1163-f32d-4146-965c-eb43e96655e4")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Display/SevenSegment/Kingbright/SA-SC56-11.stp"
 		(offset
 			(xyz 0 0 8)

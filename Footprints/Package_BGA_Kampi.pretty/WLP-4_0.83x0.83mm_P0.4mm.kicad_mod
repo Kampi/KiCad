@@ -1,7 +1,7 @@
 (footprint "WLP-4_0.83x0.83mm_P0.4mm"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "WLP-4_0.83x0.83mm_P0.4mm https://pdfserv.maximintegrated.com/package_dwgs/21-100107.PDF, https://www.maximintegrated.com/en/app-notes/index.mvp/id/1891")
 	(tags "WLP-4")
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "20fefd38-791b-482b-8df2-675f3d67ee80")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -65,6 +53,7 @@
 	)
 	(solder_mask_margin 0.05)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -0.5 -0.5)
 		(end 0.5 0.5)
@@ -72,7 +61,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "78607d84-95f1-4b81-a000-20bd3573a77a")
 	)
@@ -140,27 +129,28 @@
 	(pad "A1" smd circle
 		(at -0.2 -0.2)
 		(size 0.25 0.25)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "c9c0e782-d5e5-475c-9f94-05dc85013a08")
 	)
 	(pad "A2" smd circle
 		(at 0.2 -0.2)
 		(size 0.25 0.25)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "a2a39266-04b0-4690-a839-5dc3aaa1c72d")
 	)
 	(pad "B1" smd circle
 		(at -0.2 0.2)
 		(size 0.25 0.25)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "006ff9a8-78cf-4a44-8ec4-d55335338486")
 	)
 	(pad "B2" smd circle
 		(at 0.2 0.2)
 		(size 0.25 0.25)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "f4de7a55-37af-4dc5-b286-355786c3e56f")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Packages/WLP-4.stp"
 		(offset
 			(xyz 0 0 0)

@@ -1,7 +1,7 @@
 (footprint "NX2012SA-32.768K-STD-MUB-1"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0.049 0 0)
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "1b99ddf7-db9f-48d7-a444-0d4c518a7d73")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -1.7 -0.889)
 		(end -1.7 0.911)
@@ -168,15 +157,16 @@
 	(pad "1" smd rect
 		(at -0.925 0.011)
 		(size 1.05 1.1)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "9951c6d6-2d2c-4df7-b723-38cf7a975c5d")
 	)
 	(pad "2" smd rect
 		(at 0.925 0.011)
 		(size 1.05 1.1)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "13d088c8-c1e5-45fb-bbc4-ce51f491afc2")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/NDK/XTAL_NX2012SA_NDK.stp"
 		(offset
 			(xyz 0 0 0)

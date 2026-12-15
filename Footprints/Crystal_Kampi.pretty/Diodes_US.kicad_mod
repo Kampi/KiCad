@@ -1,7 +1,7 @@
 (footprint "Diodes_US"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -20,19 +20,6 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "cfbbb17f-fdbb-41c5-a6d6-8479628e8cdd")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "9b2eaaa2-abdb-49b1-a6d6-7176105e1286")
 		(effects
 			(font
 				(size 1 1)
@@ -67,6 +54,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -0.8 -0.6)
 		(end 0.8 0.6)
@@ -74,7 +62,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "94f19bfb-97d3-4fa6-8655-337096fb5606")
 	)
@@ -85,7 +73,7 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "55f40931-8e68-49ca-8f98-bf5dfa08cd9d")
 	)
@@ -104,31 +92,32 @@
 	(pad "" smd rect
 		(at -0.5 -0.4)
 		(size 0.7 0.6)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "73eeffca-43cb-476c-922a-f14b0cd5a77a")
 	)
 	(pad "" smd rect
 		(at 0.5 0.4)
 		(size 0.7 0.6)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "039bf39d-c81f-4820-a987-bb6635e58ef0")
 	)
 	(pad "1" smd rect
 		(at -0.5 0.4)
 		(size 0.7 0.6)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "1835103c-f632-4cb2-9cd7-bb14c5c332af")
 	)
 	(pad "2" smd rect
 		(at 0.5 -0.4)
 		(size 0.7 0.6)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "c14e5189-6bf1-481f-bb4d-8fe3ec0093c8")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Crystal/1612.stp"
 		(offset
 			(xyz 0 0 0)

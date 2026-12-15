@@ -1,7 +1,7 @@
 (footprint "DFN-5"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "30503ba4-68b2-4e32-a802-8af7cca04dde")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -0.889 -0.762)
 		(end 0.889 -0.762)
@@ -151,7 +140,7 @@
 			(width 0.2)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "f782c2ff-6079-4f94-a7fc-5d5b3b2148f5")
 	)
@@ -170,47 +159,37 @@
 	(pad "1" smd rect
 		(at -0.5 -0.4)
 		(size 0.6 0.2)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "f42f416c-9f57-40ad-b37a-285b590d6e66")
 	)
 	(pad "2" smd rect
 		(at 0 0 90)
 		(size 0.2 1.6)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "66577f57-67a0-47ad-ab8e-3c0c1cd2d830")
 	)
 	(pad "3" smd rect
 		(at -0.5 0.4)
 		(size 0.6 0.2)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "d2232fc7-f040-4047-bf2f-db38b4490cad")
 	)
 	(pad "4" smd rect
 		(at 0.5 0.4)
 		(size 0.6 0.2)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "d889f49e-fe17-4d60-8a76-eb9349f53727")
 	)
 	(pad "5" smd rect
 		(at 0.5 -0.4)
 		(size 0.6 0.2)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "45d8229a-27ca-4a81-a799-4539906e69cf")
 	)
-	(model ":KICAD_LIBRARY:3D/Packages/UFDFPN5.stp"
-		(offset
-			(xyz 0 0 0.1)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 90 0 0)
-		)
-	)
+	(embedded_fonts no)
 )

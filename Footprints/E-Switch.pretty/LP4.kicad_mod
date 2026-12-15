@@ -1,7 +1,7 @@
 (footprint "LP4"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -20,19 +20,6 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "c20f51d9-1481-4114-9d35-f5dfc8109a0d")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "d864b067-03b1-493d-a2e1-8838a5c5abb5")
 		(effects
 			(font
 				(size 1 1)
@@ -67,6 +54,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -5 -5)
 		(end 5 5)
@@ -74,7 +62,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "2358f612-2d0e-497c-9555-1fdf67922081")
 	)
@@ -85,7 +73,7 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "4d752b2b-9a37-4100-8f32-25d9105b5747")
 	)
@@ -96,7 +84,7 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "325b5c5e-4013-4dae-9184-d93c7a815282")
 	)
@@ -176,4 +164,5 @@
 		(remove_unused_layers no)
 		(uuid "fc7628f2-e5d9-415f-b2d4-89f3e5d71171")
 	)
+	(embedded_fonts no)
 )

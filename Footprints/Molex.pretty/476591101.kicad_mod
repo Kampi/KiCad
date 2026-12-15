@@ -7,7 +7,7 @@
 	(tags "Connector")
 	(property "Reference" "X**"
 		(at 0 0 0)
-		(layer "F.Fab")
+		(layer "F.SilkS")
 		(uuid "cfa84f64-17ac-4b4d-b0ff-4b66ea87e918")
 		(effects
 			(font
@@ -18,7 +18,7 @@
 	)
 	(property "Value" "476591101"
 		(at 0 0 0)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "a6df0fb9-c952-4438-9cfd-d05aa3950232")
 		(effects
 			(font

@@ -14,7 +14,7 @@
 			)
 		)
 	)
-	(property "Value" "ACT45B-510-2P-TL003"
+	(property "Value" "ACT45B"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(uuid "3b311999-ecc2-48af-a353-28aa06ea796b")

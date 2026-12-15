@@ -1,7 +1,7 @@
 (footprint "VEML6035"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "42dc3c37-e7db-44ce-b1db-770cd578acd7")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -1 -1)
 		(end 1 -1)
@@ -151,7 +140,7 @@
 			(width 0.2)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "60627bfe-4709-49fc-8c9d-adc22de82225")
 	)
@@ -170,43 +159,44 @@
 	(pad "1" smd rect
 		(at -0.825 -0.65)
 		(size 0.65 0.5)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "b560f072-387b-4aa2-a5f5-10536321575d")
 	)
 	(pad "2" smd rect
 		(at -0.825 0)
 		(size 0.65 0.5)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "d0c020f9-5036-499b-bb5d-2cf8bf044c1c")
 	)
 	(pad "3" smd rect
 		(at -0.825 0.65)
 		(size 0.65 0.5)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "1207d89f-f5c4-4551-b515-a4b22c16a49e")
 	)
 	(pad "4" smd rect
 		(at 0.825 0.65)
 		(size 0.65 0.5)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "0cfb7bcf-8ffe-46af-9506-06610c07c3cb")
 	)
 	(pad "5" smd rect
 		(at 0.825 0)
 		(size 0.65 0.5)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "4e97b395-ce6e-4a87-9bc4-d796d131c77a")
 	)
 	(pad "6" smd rect
 		(at 0.825 -0.65)
 		(size 0.65 0.5)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "38b65473-90f9-42dd-97be-7d57330d380c")
 	)
+	(embedded_fonts no)
 )

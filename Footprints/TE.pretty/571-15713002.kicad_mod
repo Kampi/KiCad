@@ -1,7 +1,7 @@
 (footprint "571-15713002"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "d7f655e2-457e-42cc-9c9e-c32ea72e3af8")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -5.6 -2.7)
 		(end 5.6 -2.7)
@@ -190,52 +179,53 @@
 		(at -4.4 0 90)
 		(size 0.75 0.75)
 		(drill 0.75)
-		(layers "F&B.Cu" "*.Mask")
+		(layers "*.Cu" "*.Mask")
 		(uuid "07ae3594-689a-497d-a4af-68fd4721c856")
 	)
 	(pad "" np_thru_hole circle
 		(at 4.4 0 90)
 		(size 0.75 0.75)
 		(drill 0.75)
-		(layers "F&B.Cu" "*.Mask")
+		(layers "*.Cu" "*.Mask")
 		(uuid "a47635a4-ad76-4e04-8f55-e28e50ff4e4f")
 	)
 	(pad "1" smd rect
 		(at -2 1 90)
 		(size 3 1.5)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "1e9dd57d-6841-499b-bcea-bb3a90940f67")
 	)
 	(pad "2" smd rect
 		(at 2 1 90)
 		(size 3 1.5)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "96187fde-57bf-4f7d-9ca6-36cf4d998822")
 	)
 	(pad "SH" smd rect
 		(at -4.525 -1.7 90)
 		(size 2 2.15)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "598f8aee-2c73-4ff7-8063-a146844bd001")
 	)
 	(pad "SH" smd rect
 		(at -4.525 2.3 90)
 		(size 2 2.15)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "9bdcf52c-af45-4c48-9e3e-a9d135508414")
 	)
 	(pad "SH" smd rect
 		(at 4.525 -1.7 90)
 		(size 2 2.15)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "d4e8d3f6-5bf3-42e6-a3b5-7574d3319bb2")
 	)
 	(pad "SH" smd rect
 		(at 4.525 2.3 90)
 		(size 2 2.15)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "dee6465d-888e-4f65-a115-c615d0a9f237")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/TE Connectivity/1571300-2.stp"
 		(offset
 			(xyz 0 -4 4.5)

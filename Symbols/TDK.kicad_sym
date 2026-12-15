@@ -45,7 +45,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.farnell.com/datasheets/4420393.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

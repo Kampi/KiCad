@@ -1,7 +1,7 @@
 (footprint "BumplessCSP-6"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0.127 0 0)
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "4f887172-f82c-40ea-b4b7-23cc3e6d46c2")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -0.5 -0.8)
 		(end 0.5 0.8)
@@ -71,7 +60,7 @@
 			(width 0.05)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "ab39ed15-d2d9-443b-b8b7-57bc6611f02c")
 	)
@@ -130,45 +119,46 @@
 	(pad "A1" smd rect
 		(at -0.25 -0.587)
 		(size 0.3 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "80fd8b95-260c-47c2-a920-31b4667d9a7a")
 	)
 	(pad "A2" smd rect
 		(at -0.25 0)
 		(size 0.3 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "1b771e87-af60-434e-ab3d-7e040470df05")
 	)
 	(pad "A3" smd rect
 		(at -0.25 0.587)
 		(size 0.3 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "5578e9b8-860f-45fd-92eb-df9197cfb758")
 	)
 	(pad "B1" smd rect
 		(at 0.25 -0.587)
 		(size 0.3 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "5b29ab68-5ef4-4a8f-a579-eb7ac6c3018f")
 	)
 	(pad "B2" smd rect
 		(at 0.25 0)
 		(size 0.3 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "88f12c16-c9ab-48da-9822-730d454e251b")
 	)
 	(pad "B3" smd rect
 		(at 0.25 0.587)
 		(size 0.3 0.3)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(thermal_bridge_angle 45)
 		(uuid "d5d28065-df69-4bc8-b0db-a2e8777d78fd")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/ST/MLPF-WB55-01E3_STM.stp"
 		(offset
 			(xyz 0 0 0)

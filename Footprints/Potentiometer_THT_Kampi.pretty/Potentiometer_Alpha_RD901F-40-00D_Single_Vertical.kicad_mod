@@ -1,7 +1,7 @@
 (footprint "Potentiometer_Alpha_RD901F-40-00D_Single_Vertical"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(descr "Potentiometer, vertical, 9mm, single, http://www.taiwanalpha.com.tw/downloads?target=products&id=113")
 	(tags "potentiometer vertical 9mm single")
@@ -23,18 +23,6 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "a1fcbfe2-5a60-4487-b69e-0cf1499fa8ca")
-		(effects
-			(font
-				(size 1.27 1.27)
 				(thickness 0.15)
 			)
 		)
@@ -64,6 +52,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start 0.88 -2.38)
 		(end 5.6 -2.38)
@@ -241,7 +230,7 @@
 			(width 0.1)
 			(type solid)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "bac30fae-cabe-42bc-82eb-995e914ef8a7")
 	)
@@ -296,6 +285,7 @@
 		(remove_unused_layers no)
 		(uuid "2303f0ae-8442-45f4-87e1-7f727cda505f")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/R_Potentiometer/Alpha/RD901F_V_D_pin_1_centered.stp"
 		(offset
 			(xyz 0 0 0)

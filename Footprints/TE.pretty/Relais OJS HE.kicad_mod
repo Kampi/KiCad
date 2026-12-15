@@ -1,7 +1,7 @@
 (footprint "Relais OJS HE"
-	(version 20240108)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "8.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
 		(at 0 0 0)
@@ -20,19 +20,6 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "9fa18b32-b2ad-4dd4-8faa-77ed9736ce43")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
-	(property "Footprint" ""
-		(at 0 0 0)
-		(unlocked yes)
-		(layer "F.Fab")
-		(hide yes)
-		(uuid "360d055a-7393-4e54-b192-69ec82fbd8ca")
 		(effects
 			(font
 				(size 1 1)
@@ -67,6 +54,7 @@
 		)
 	)
 	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
 		(start -9.1 -5.1)
 		(end 9.1 5.1)
@@ -74,7 +62,7 @@
 			(width 0.14)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.CrtYd")
 		(uuid "ade272a6-b613-4661-a015-60aecffa0bcb")
 	)
@@ -85,7 +73,7 @@
 			(width 0.1)
 			(type default)
 		)
-		(fill none)
+		(fill no)
 		(layer "F.Fab")
 		(uuid "e741d61c-b0f4-457c-b533-6d8de43d8bd5")
 	)
@@ -133,6 +121,7 @@
 		(remove_unused_layers no)
 		(uuid "64296b94-d00b-4b54-98b0-55b11c40f738")
 	)
+	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/TE Connectivity/1-2071556-2.stp"
 		(offset
 			(xyz 0 0 0)

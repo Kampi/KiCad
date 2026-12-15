@@ -28,7 +28,7 @@
 				)
 			)
 		)
-		(property "Footprint" "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0364-PLD-ATF16V8B-8BQ-8BQL-Datasheet.pdf"
+		(property "Footprint" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39,7 +39,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0364-PLD-ATF16V8B-8BQ-8BQL-Datasheet.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -974,7 +974,7 @@
 				)
 			)
 		)
-		(property "Mfr." "Microchip"
+		(property "manf" "Microchip"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -985,7 +985,7 @@
 				)
 			)
 		)
-		(property "Mfr. No." "MCP9808T-E/MS "
+		(property "manf#" "MCP9808T-E/MS"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -996,17 +996,7 @@
 				)
 			)
 		)
-		(property "Distributor" "Mouser"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Order Number" "579-MCP9808T-E/MS "
+		(property "mouser#" "579-MCP9808T-E/MS"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
