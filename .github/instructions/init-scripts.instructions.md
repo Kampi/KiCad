@@ -1,6 +1,6 @@
 ---
 description: "Use when editing the project init scripts init-project.sh or init-project.ps1: prompts, input order, placeholders, template copy, license, Git initialization."
-applyTo: "Scripts/**"
+applyTo: "Scripts/init-project.*"
 ---
 # Init Scripts
 

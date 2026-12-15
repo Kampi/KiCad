@@ -261,10 +261,11 @@ The repository contains the following directories and files:
 - `GitHub`: Third-party libraries as Git submodules (Espressif KiCad libraries)
 - `Layout`: Drawing sheet templates
 - `Plugins`: KiCad plugins as Git submodules (KiCad Project Initialization Plugin)
-- `Scripts`: Project initialization scripts
+- `Scripts`: Project initialization scripts and the library check `check-library.py`
 - `Symbols`: Part symbols
 - `Template-Project`: Project template (Git submodule)
 - `KiCad Workflow.md`: Development workflow, version numbering and GitHub workflow
+- `Library Standard.md`: Rules for symbols, footprints and 3D models, checked by `Scripts/check-library.py`
 - `AGENTS.md`: Project guidelines for AI coding agents (GitHub Copilot, Claude Code, Codex, Cursor and others). `.github/copilot-instructions.md` and `CLAUDE.md` only point to it. Rules for single areas are in `.github/instructions/`
 
 ## PCB Template Structure
