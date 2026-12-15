@@ -216,8 +216,36 @@
 	(pad "11" smd rect
 		(at 0 0)
 		(size 1.74 2.48)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(uuid "5e0b6096-d8c0-4954-a66c-a80759e2871f")
+	)
+	(pad "" smd roundrect
+		(at -0.44 -0.64)
+		(size 0.7 0.92)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "4a346140-76df-4840-84e1-83b45f032010")
+	)
+	(pad "" smd roundrect
+		(at 0.44 -0.64)
+		(size 0.7 0.92)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "d0324903-bf03-4d12-be8b-5911f3421d02")
+	)
+	(pad "" smd roundrect
+		(at -0.44 0.64)
+		(size 0.7 0.92)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "2cf2eeae-30b6-4033-81e4-08f336d56260")
+	)
+	(pad "" smd roundrect
+		(at 0.44 0.64)
+		(size 0.7 0.92)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "fbfe50e6-4be9-48ff-902c-6c20c3779de2")
 	)
 	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Packages/LFCSP-10.stp"

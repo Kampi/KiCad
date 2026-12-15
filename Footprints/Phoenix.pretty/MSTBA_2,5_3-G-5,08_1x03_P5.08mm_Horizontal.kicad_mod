@@ -1,0 +1,144 @@
+(footprint "MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Generic Phoenix Contact connector footprint for: MSTBA_2,5/3-G-5,08; number of pins: 03; pin pitch: 5.08mm; Angled || order number: 1757255 12A")
+	(tags "phoenix_contact connector MSTBA_01x03_G_5.08mm")
+	(property "Value" "MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f86fe338-c7ea-45e8-a95f-433d777bf232")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b3a77ee8-91d4-480e-94ea-d6aba5dbfb13")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d4b12590-5c99-49d7-9423-9513c8634104")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "06994ade-0836-4e44-ae99-b733f0d31bad")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -9.12 -2.5)
+		(end 9.12 10.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b19dbd3f-b30c-46a2-95e8-565210ed1aa6")
+	)
+	(fp_line
+		(start -5.08 -0.5)
+		(end -6.03 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "161b45c7-8195-4b62-940a-a0b2f3041e49")
+	)
+	(fp_line
+		(start -4.13 -2)
+		(end -5.08 -0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "201163b3-fa42-4a0f-840d-7f539667352d")
+	)
+	(fp_rect
+		(start -8.62 -2)
+		(end 8.62 10)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "75e5e8d6-24af-4137-a067-e4b0c1fffdf8")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "c8bbb4e5-1993-4e1f-b1f7-f9f104d9b2d4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at -5.08 0)
+		(size 2.08 3.6)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.120192)
+		(uuid "3ca43ca8-e7f8-4915-96fa-ce6800afaebb")
+	)
+	(pad "2" thru_hole oval
+		(at 0 0)
+		(size 2.08 3.6)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e84af385-4de7-4fb8-bf74-3a339c24861d")
+	)
+	(pad "3" thru_hole oval
+		(at 5.08 0)
+		(size 2.08 3.6)
+		(drill 1.4)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5343770c-c78b-4c21-9b95-9f3792801c36")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_Phoenix_MSTB.3dshapes/PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal.step"
+		(offset
+			(xyz -5.08 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -0 -0)
+		)
+	)
+)

@@ -278,8 +278,15 @@
 	(pad "21" smd rect
 		(at 0 0)
 		(size 1 1)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(uuid "59c7f803-b253-4086-973c-f11dce88f8ea")
+	)
+	(pad "" smd roundrect
+		(at 0 0)
+		(size 0.78 0.78)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "926ca344-7771-4913-9699-bcbdb58704f8")
 	)
 	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Packages/VQFN-HR-20.stp"

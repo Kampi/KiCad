@@ -458,8 +458,36 @@
 	(pad "25" smd rect
 		(at 0 0)
 		(size 1.7018 1.7018)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask")
 		(uuid "e5f39438-3fea-475a-bb53-ea7eae2d8931")
+	)
+	(pad "" smd roundrect
+		(at -0.42 -0.42)
+		(size 0.66 0.66)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "832314a7-3a3e-4b78-a259-6090c5abdcbb")
+	)
+	(pad "" smd roundrect
+		(at 0.42 -0.42)
+		(size 0.66 0.66)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "e4f85242-43a2-4609-9de6-d6f61418bdec")
+	)
+	(pad "" smd roundrect
+		(at -0.42 0.42)
+		(size 0.66 0.66)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "12b2d9a5-bba7-4748-ac90-994aa92ded71")
+	)
+	(pad "" smd roundrect
+		(at 0.42 0.42)
+		(size 0.66 0.66)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "1b7c9d76-1701-4661-8c40-f46a37ec1046")
 	)
 	(model "${KICAD_LIBRARY}/3D/Analog Devices/MAXIM_90-100089.stp"
 		(offset

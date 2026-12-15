@@ -153,9 +153,16 @@
 	(pad "EP" smd rect
 		(at 0 0.285)
 		(size 1.2 1.1)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(thermal_bridge_angle 45)
 		(uuid "bbd1f1c8-e033-4ff8-bccd-8365415ec972")
+	)
+	(pad "" smd roundrect
+		(at 0 0.285)
+		(size 0.93 0.85)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "8136aa62-8f4f-4d74-9c7d-0168168ba035")
 	)
 	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Packages/SOT-1220.stp"

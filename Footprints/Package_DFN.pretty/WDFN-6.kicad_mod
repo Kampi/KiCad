@@ -177,9 +177,23 @@
 	(pad "7" smd rect
 		(at 0 0)
 		(size 1.6 1)
-		(layers "F.Cu" "F.Paste" "F.Mask")
+		(layers "F.Cu" "F.Mask")
 		(thermal_bridge_angle 45)
 		(uuid "bd6718fe-f608-4e87-8971-3882fcd1f4ee")
+	)
+	(pad "" smd roundrect
+		(at -0.41 0)
+		(size 0.64 0.74)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "47561c83-da7a-4d63-a828-c2974048cb42")
+	)
+	(pad "" smd roundrect
+		(at 0.41 0)
+		(size 0.64 0.74)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "d83dab9d-20de-4ef4-a0dd-5d966139805d")
 	)
 	(model "${KICAD_LIBRARY}/3D/Packages/DFN-6.step"
 		(offset

@@ -195,8 +195,15 @@
 	(pad "11" smd rect
 		(at 0 0)
 		(size 0.9 1.5)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(uuid "305c305f-a47d-4361-85bc-49aa036631da")
+	)
+	(pad "" smd roundrect
+		(at 0 0)
+		(size 0.75 0.4)
+		(layers "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "4b8a75dd-b423-4b83-b6e4-398939136c3e")
 	)
 	(pad "11" thru_hole circle
 		(at 0 0.5)
