@@ -1390,7 +1390,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at -35.56 -64.77 0)
 				(length 5.08)
 				(name "+3V3"
@@ -1427,7 +1427,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at -35.56 -64.77 0)
 				(length 5.08)
 				(hide yes)
@@ -1465,7 +1465,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at -35.56 -68.58 0)
 				(length 5.08)
 				(name "+1V8"
@@ -1501,7 +1501,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at -35.56 -68.58 0)
 				(length 5.08)
 				(hide yes)
