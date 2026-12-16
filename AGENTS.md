@@ -68,7 +68,8 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
   KiCad doesn't report it. The `Hardware / Check` pipeline of the template (`scripts/python/check-hardware.py`) runs the
   same check for the footprints of the generated projects.
   Legitimate `smd` parts with plated holes: thermal vias in an exposed pad and plated retention pegs or shield tabs of SMD connectors.
-  Non-plated holes (`np_thru_hole`, e.g. locating pegs) don't make a part `through_hole`. A footprint without any pads is broken, unless it is a dummy footprint
+  Non-plated holes (`np_thru_hole`, e.g. locating pegs) don't make a part `through_hole`. Exception: press-fit parts
+  without copper pads (e.g. light pipes `Bivar.pretty/SLP3-*`) only have non-plated holes and are `through_hole`, they are inserted like leaded parts. A footprint without any pads is broken, unless it is a dummy footprint
   (`*-Dummy`, e.g. `Hirose.pretty/DF40C100DS04V51-Dummy`): it places a part on the pads of another footprint (e.g. the board
   connectors on the pads of a module), so the part is in the BoM and the position file. Keep its type `smd` and add it to
   `ignore_type` / `HW_CHECK_IGNORE_TYPE` of the `Hardware / Check` pipelines of the project

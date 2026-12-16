@@ -251,13 +251,15 @@ def check_footprints(report):
         smd_numbers = {n for n, kind, _ in pads if kind == "smd"}
         # Plated holes with the number of an SMD pad are thermal vias of an exposed pad
         through_hole = any(kind == "thru_hole" and n not in smd_numbers for n, kind, _ in pads)
+        # Press-fit parts (e.g. light pipes) only have non-plated holes and are inserted like leaded parts
+        press_fit = bool(pads) and all(kind == "np_thru_hole" for _, kind, _ in pads)
         if not pads and not special:
             report.error("Footprint without pads", ident)
         if pads and not special and not board_only and component_type is None:
             report.error("No component type (smd or through_hole)", ident)
         elif component_type == "smd" and through_hole and not special:
             report.warning("Type smd with plated through-hole pads (check retention pegs and shield tabs)", ident)
-        elif component_type == "through_hole" and not through_hole and not special:
+        elif component_type == "through_hole" and not through_hole and not press_fit and not special:
             report.error("Type through_hole without plated through-hole pads", ident)
 
         for number, kind, body in pads:

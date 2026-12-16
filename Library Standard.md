@@ -111,7 +111,8 @@ The component type (`attr`) must match the part:
 
 - `smd` for surface mount parts. Plated holes are allowed as thermal vias with the number of an SMD pad and as
   retention pegs or shield tabs of SMD connectors
-- `through_hole` for leaded parts
+- `through_hole` for leaded parts and for press-fit parts without copper pads (e.g. light pipes), whose footprint only
+  has non-plated holes
 - No type, but `exclude_from_bom` and `exclude_from_pos_files`, for patterns on the board without part (antennas,
   test points, sensor patterns)
 - A footprint that only places a part on the pads of another footprint (e.g. board connectors on the pads of a
