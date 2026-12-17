@@ -79,6 +79,15 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
   - Excluded from the BoM and from the position files, in the schematic and in the layout, and not marked as DNP
   - No `Config` field: a test point with an assembly option lets KiBot crash in the assembly document (`pop from empty list`)
   - Layout: Reference visible on `F.Silkscreen` with the text size 0.8 mm and the thickness 0.12 mm, Value hidden on `F.Fab`
+- KiBot groups the components of the BoM by `Value` and `manf#`, an empty `manf#` matches every other one. Two different parts with
+  the same Value end up in one row with the order data of only one of them (e.g. a LoRa module `LoRa` as second LED `LoRa`).
+  The BoM check of the PCB pipeline only compares the references and doesn't find this. Check it after adding or renaming a component:
+  - Every component in the BoM has `manf`, `manf#` and, if Mouser sells it, `mouser#`. This also applies to components without a
+    footprint, e.g. modules, antennas and screws with `assembly` = `Enclosed`
+  - The Value of a module or an IC is its type (`RAK5146-220`), not its function (`LoRa`). Only LEDs, connectors, switches and
+    jumpers use their function as Value, because it is the label on the silkscreen
+  - A component without `manf#` (order data not known yet) needs a Value that no other component uses
+  - Copy `mouser#` from the product page, don't build it from the prefix and the `manf#`: `08055A180JAT2A` is `581-08055A180J`
 - After fixing a footprint, update it in the boards that use it (`Update Footprints from Library`)
 
 ## Documentation
