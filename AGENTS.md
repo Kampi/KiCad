@@ -77,6 +77,7 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
   - Symbol `Connector:TestPoint`, footprint `Testpoints_Kampi:TestPoint_Pad_1.0x1.0mm`
   - Schematic: Reference and Value visible with the text size 1.27 mm. The Value is `~`, not empty
   - Excluded from the BoM and from the position files, in the schematic and in the layout, and not marked as DNP
+  - No `Config` field: a test point with an assembly option lets KiBot crash in the assembly document (`pop from empty list`)
   - Layout: Reference visible on `F.Silkscreen` with the text size 0.8 mm and the thickness 0.12 mm, Value hidden on `F.Fab`
 - After fixing a footprint, update it in the boards that use it (`Update Footprints from Library`)
 
