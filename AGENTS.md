@@ -73,6 +73,11 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
   (`*-Dummy`, e.g. `Hirose.pretty/DF40C100DS04V51-Dummy`): it places a part on the pads of another footprint (e.g. the board
   connectors on the pads of a module), so the part is in the BoM and the position file. Keep its type `smd` and add it to
   `ignore_type` / `HW_CHECK_IGNORE_TYPE` of the `Hardware / Check` pipelines of the project
+- All test points (`TP*`) of a project use the same settings. Check them after adding or copying a test point:
+  - Symbol `Connector:TestPoint`, footprint `Testpoints_Kampi:TestPoint_Pad_1.0x1.0mm`
+  - Schematic: Reference and Value visible with the text size 1.27 mm. The Value is `~`, not empty
+  - Excluded from the BoM and from the position files, in the schematic and in the layout, and not marked as DNP
+  - Layout: Reference visible on `F.Silkscreen` with the text size 0.8 mm and the thickness 0.12 mm, Value hidden on `F.Fab`
 - After fixing a footprint, update it in the boards that use it (`Update Footprints from Library`)
 
 ## Documentation
