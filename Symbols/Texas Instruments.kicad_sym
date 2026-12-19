@@ -572,7 +572,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm"
+		(property "Footprint" "Texas Instruments:RTE0016C"
 			(at 26.67 -84.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -966,7 +966,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm"
+		(property "Footprint" "Texas Instruments:RTE0016C"
 			(at 26.67 -84.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11409,7 +11409,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias"
+		(property "Footprint" "Texas Instruments:DSG0008A_ThermalVias"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
