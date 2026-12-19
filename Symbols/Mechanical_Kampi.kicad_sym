@@ -278,7 +278,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774025151R.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -311,7 +311,7 @@
 				)
 			)
 		)
-		(property "manf#" "9774015151R"
+		(property "manf#" "9774025151R"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -322,7 +322,7 @@
 				)
 			)
 		)
-		(property "mouser#" "710-9774015151R"
+		(property "mouser#" "710-9774025151R"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -401,7 +401,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -434,7 +434,7 @@
 				)
 			)
 		)
-		(property "manf#" "9774015151R"
+		(property "manf#" "9774030151R"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -445,7 +445,7 @@
 				)
 			)
 		)
-		(property "mouser#" "710-9774015151R"
+		(property "mouser#" "710-9774030151R"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
