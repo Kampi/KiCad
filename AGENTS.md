@@ -64,8 +64,8 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
   datasheet of the part
 - The component type (`attr`) of a footprint must match its part: `through_hole` for leaded parts, `smd` for surface mount parts.
   A wrong type puts the part into the wrong assembly data (position file, ODB++): a leaded part marked `smd` is neither placed
-  by the SMD line nor by the THT assembly. The DRC check `footprint_type_mismatch` is set to `ignore` in the template, so
-  KiCad doesn't report it. The `Hardware / Check` pipeline of the template (`scripts/python/check-hardware.py`) runs the
+  by the SMD line nor by the THT assembly. The DRC check `footprint_type_mismatch` is set to `warning` in the template. The
+  `Hardware / Check` pipeline of the template (`scripts/python/check-hardware.py`) runs the
   same check for the footprints of the generated projects.
   Legitimate `smd` parts with plated holes: thermal vias in an exposed pad and plated retention pegs or shield tabs of SMD connectors.
   Non-plated holes (`np_thru_hole`, e.g. locating pegs) don't make a part `through_hole`. Exception: press-fit parts
