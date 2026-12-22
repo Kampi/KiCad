@@ -1,0 +1,189 @@
+(footprint "9774015151"
+	(version 20260206)
+	(generator "kicad-footprint-generator")
+	(layer "F.Cu")
+	(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
+	(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
+	(property "Reference" "REF**"
+		(at 0 -3.95 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "9774015151"
+		(at 0 3.95 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd allow_soldermask_bridges)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 3.25 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 2.55 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" smd custom
+		(at 1.767767 1.767767)
+		(size 0.4 0.4)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts (xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174) (xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843) (xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526) (xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329) (xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886) (xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913) (xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525) (xy 0.260677 -1.224247) (xy 0.300329 -1.403106))
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "48998772-ee96-40d3-8545-9e982cb3cd6d")
+	)
+	(pad "" smd custom
+		(at -1.767767 1.767767)
+		(size 0.4 0.4)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts (xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707) (xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317) (xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909) (xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247) (xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256) (xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548) (xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329))
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "b80db7c1-4a68-4428-93e5-fea3d44940ce")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 3.7 3.7)
+		(drill 3.7)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" smd custom
+		(at -1.767767 -1.767767)
+		(size 0.4 0.4)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts (xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174) (xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843) (xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526) (xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329) (xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886) (xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256) (xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247) (xy -0.300329 1.403106))
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "f428cef4-9835-45cf-859b-b119d28d5fcb")
+	)
+	(pad "" smd custom
+		(at 1.767767 -1.767767)
+		(size 0.4 0.4)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts (xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526) (xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843) (xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909) (xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525) (xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913) (xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886) (xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329))
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "d3799396-1412-4c5d-a162-909e07337864")
+	)
+	(pad "1" smd circle
+		(at -2.5 0)
+		(size 0.642 0.642)
+		(layers "F.Cu")
+	)
+	(pad "1" smd circle
+		(at 0 -2.5)
+		(size 0.642 0.642)
+		(layers "F.Cu")
+	)
+	(pad "1" smd circle
+		(at 0 2.5)
+		(size 0.642 0.642)
+		(layers "F.Cu")
+	)
+	(pad "1" smd custom
+		(at 2.5 0)
+		(size 1.0 1.0)
+		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_circle
+				(center -2.5 0)
+				(end 0 0)
+				(width 1.0)
+				(fill no)
+			)
+		)
+		(uuid "ab926c85-d4d4-49fd-961e-f1f7647f3d39")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
