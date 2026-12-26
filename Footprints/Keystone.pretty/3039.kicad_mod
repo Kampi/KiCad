@@ -168,7 +168,7 @@
 	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Keystone/3039.stp"
 		(offset
-			(xyz 0 12.25 8.5)
+			(xyz 0 12.32 8.28)
 		)
 		(scale
 			(xyz 1 1 1)

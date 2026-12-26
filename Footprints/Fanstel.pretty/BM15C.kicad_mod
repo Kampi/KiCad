@@ -582,7 +582,7 @@
 	(embedded_fonts no)
 	(model "${KICAD_LIBRARY}/3D/Fanstel/BM15C.stp"
 		(offset
-			(xyz 0 -4 0.5)
+			(xyz 0 -2.8324 0.5)
 		)
 		(scale
 			(xyz 1 1 1)
