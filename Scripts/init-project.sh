@@ -6,8 +6,9 @@
 #   ./Scripts/init-project.sh
 #
 # Non-interactive usage (pipe all inputs in order):
-#   echo -e "<project>\n<board>\n<designer>\n<email>\n<git-url>\n<company>\n<branch>\n<dir>\n<type#>\n<pcb#>\n<license#>" | ./Scripts/init-project.sh
-#   Leave out <pcb#> for the project types without hardware (3 and 4).
+#   echo -e "<project>\n<board>\n<designer>\n<email>\n<git-url>\n<company>\n<branch>\n<dir>\n<type#>\n<pcb#>\n<web-hw>\n<web-sw>\n<description>\n<license#>" | ./Scripts/init-project.sh
+#   Leave out <pcb#> and <web-hw> for the project types without hardware (3 and 4)
+#   and <description> if the website is not used.
 #
 # Description:
 #   Interactive script that creates a complete new KiCad project from the
@@ -20,6 +21,7 @@
 #   3.  Creates the project directory at the chosen target location
 #   4.  Copies the full template structure, removes template artefacts and
 #       applies the project type (firmware profile, workflows, directories)
+#       and the selected content of the project website (docs/pages.json)
 #   5.  Applies the selected PCB template and removes unused ones
 #   6.  Renames all project files from 'Template.*' to '<BoardName>.*'
 #   7.  Updates KiCad project text variables in the .kicad_pro file
@@ -43,8 +45,11 @@
 #   8.  Target directory          (default: current directory)
 #   9.  Project type selection    (1-4, default: 1)
 #   10. PCB template selection    (number, project types with hardware only)
-#   11. License selection         (1-11)
-#   12. Push to GitHub now        (y/N)
+#   11. Hardware on the website   (Y/n, project types with hardware only)
+#   12. Software on the website   (Y/n)
+#   13. Project description       (optional, only if the website is used)
+#   14. License selection         (1-11)
+#   15. Push to GitHub now        (y/N)
 #
 # Requirements:
 #   - Bash
@@ -94,6 +99,21 @@ get_input() {
         done
         echo "$input"
     fi
+}
+
+# Function to ask a yes/no question, empty input means yes
+get_confirmation() {
+    local prompt=$1
+    local input
+
+    while true; do
+        read -p "$prompt (Y/n): " input
+        case "$input" in
+            ""|[Yy]) echo true; return ;;
+            [Nn]) echo false; return ;;
+        esac
+        print_color "$RED" "Invalid input. Please enter y or n." >&2
+    done
 }
 
 # Function to get PCB templates
@@ -205,7 +225,6 @@ apply_project_type() {
     if [ "$param_firmware_profile" = "esp-idf-component" ]; then
         # The component is the repository root, the profile brings its own
         # README.md, CHANGELOG.md and .gitignore
-        rm -f "$workflows_dir"/docs-*.yaml
         rm -f README.md .gitignore
         cp -a "$profile_path/." .
         rm -rf firmware
@@ -243,6 +262,61 @@ apply_project_type() {
     fi
 
     print_color "$GREEN" "Applied project type (firmware profile: $param_firmware_profile)"
+}
+
+# Function to escape a text for a JSON string
+escape_json() {
+    local text=$1
+    text="${text//\\/\\\\}"
+    text="${text//\"/\\\"}"
+    echo "$text"
+}
+
+# Function to configure the website of the project (GitHub Pages, GitLab Pages).
+# The content is defined in docs/pages.json, without a website its files are removed
+configure_website() {
+    local param_hardware=$1
+    local param_software=$2
+    local param_firmware_profile=$3
+    local param_project_name=$4
+    local param_description=$5
+
+    if [ "$param_hardware" != true ] && [ "$param_software" != true ]; then
+        rm -rf docs
+        rm -f scripts/python/build-pages.py .github/workflows/docs-*.yaml
+        # README badge with the link to the website and entry of the directory
+        if [ -f "README.md" ]; then
+            sed -i -e '/\.github\.io\/\${GIT_REPO}\//d' -e '/^- \*\*`docs`\*\*/d' "README.md"
+        fi
+        print_color "$GREEN" "Removed the project website"
+        return
+    fi
+
+    # The ESP-IDF component documents itself in the README.md
+    local documents=""
+    if [ "$param_software" = true ]; then
+        if [ "$param_firmware_profile" = "esp-idf-component" ]; then
+            documents='
+        "README.md"
+    '
+        else
+            documents='
+        "firmware/docs/index.adoc",
+        "firmware/docs/*.adoc"
+    '
+        fi
+    fi
+
+    mkdir -p docs
+    cat > "docs/pages.json" << EOF
+{
+    "name": "$(escape_json "$param_project_name")",
+    "description": "$(escape_json "$param_description")",
+    "hardware": $param_hardware,
+    "documents": [$documents]
+}
+EOF
+    print_color "$GREEN" "Configured the project website: docs/pages.json"
 }
 
 # Function to show license menu
@@ -578,6 +652,17 @@ if [ "$HAS_HARDWARE" = true ]; then
     print_color "$GREEN" "Selected PCB template: $PCB_MANUFACTURER - $PCB_THICKNESS - $PCB_LAYERS layers"
 fi
 
+# Step 2c: Select the content of the project website
+WEBSITE_HARDWARE=false
+if [ "$HAS_HARDWARE" = true ]; then
+    WEBSITE_HARDWARE=$(get_confirmation "Publish the hardware documentation on the project website?")
+fi
+WEBSITE_SOFTWARE=$(get_confirmation "Publish the software documentation on the project website?")
+PROJECT_DESCRIPTION=""
+if [ "$WEBSITE_HARDWARE" = true ] || [ "$WEBSITE_SOFTWARE" = true ]; then
+    PROJECT_DESCRIPTION=$(get_input "Enter project description for the website" "" false)
+fi
+
 # Create lowercase versions for directory names
 PROJECT_NAME_ANCHOR=$(echo "$PROJECT_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | sed 's/[^a-z0-9-]//g')
 BOARD_NAME_ANCHOR=$(echo "$BOARD_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | sed 's/[^a-z0-9-]//g')
@@ -614,6 +699,9 @@ print_color "$GREEN" "Removed local KiCad files from template"
 # Step 3a: Apply the project type
 print_color "$BLUE" "Applying project type: $PROJECT_TYPE_NAME"
 apply_project_type "$HAS_HARDWARE" "$FIRMWARE_PROFILE" "$GIT_REPO_LOWER"
+
+# Configure the project website
+configure_website "$WEBSITE_HARDWARE" "$WEBSITE_SOFTWARE" "$FIRMWARE_PROFILE" "$PROJECT_NAME" "$PROJECT_DESCRIPTION"
 
 if [ "$HAS_HARDWARE" = true ]; then
     # Step 3b: Replace PCB template with selected one and remove all other templates
@@ -804,18 +892,10 @@ if [ -f "README.md" ]; then
     print_color "$GREEN" "Updated: README.md"
 fi
 
-# Step 9b: Update .github/workflows/docs-build.yaml
-print_color "$BLUE" "Updating .github/workflows/docs-build.yaml"
-DOCUMENTATION_YAML=".github/workflows/docs-build.yaml"
-if [ -f "$DOCUMENTATION_YAML" ]; then
-    sed -i "s/\$PROJECT_NAME/$PROJECT_NAME/g" "$DOCUMENTATION_YAML"
-    print_color "$GREEN" "Updated: $DOCUMENTATION_YAML"
-fi
-
-# Step 9c: Replace all variables in template files
+# Step 9b: Replace all variables in template files
 replace_all_variables "$(pwd)" "$PROJECT_NAME" "$BOARD_NAME" "$DESIGNER" "$COMPANY" "1.0.0" "$GIT_URL" "$MASTER_BRANCH" "$EMAIL" "$GIT_USER" "$GIT_REPO"
 
-# Step 9d: Create basic AsciiDoc documentation
+# Step 9c: Create basic AsciiDoc documentation
 print_color "$BLUE" "Creating AsciiDoc documentation"
 DOCS_DIR="firmware/docs"
 # The ESP-IDF component documents itself in the README.md

@@ -13,6 +13,7 @@
     3.  Creates the project directory at the chosen target location
     4.  Copies the full template structure, removes template artefacts and
         applies the project type (firmware profile, workflows, directories)
+        and the selected content of the project website (docs/pages.json)
     5.  Applies the selected PCB template and removes unused ones
     6.  Renames all project files from 'Template.*' to '<BoardName>.*'
     7.  Updates KiCad project text variables in the .kicad_pro file
@@ -34,7 +35,7 @@
     Runs the script interactively.
 
 .EXAMPLE
-    "MyProject`nMyBoard`nJohn Doe`njohn.doe@example.com`nhttps://github.com/user/repo`nMyCompany`nmain`nC:\Projects`n1`n1`n1" | .\Scripts\init-project.ps1
+    "MyProject`nMyBoard`nJohn Doe`njohn.doe@example.com`nhttps://github.com/user/repo`nMyCompany`nmain`nC:\Projects`n1`n1`ny`ny`nMy description`n1`nn" | .\Scripts\init-project.ps1
     Runs the script non-interactively by piping all inputs in order:
       1. Project name
       2. KiCad board name          (default: project name)
@@ -46,8 +47,11 @@
       8. Target directory          (default: current directory)
       9. Project type selection    (1-4, default: 1)
      10. PCB template selection    (number, project types with hardware only)
-     11. License selection         (1-11)
-     12. Push to GitHub now        (y/N)
+     11. Hardware on the website   (Y/n, project types with hardware only)
+     12. Software on the website   (Y/n)
+     13. Project description       (optional, only if the website is used)
+     14. License selection         (1-11)
+     15. Push to GitHub now        (y/N)
 
 .NOTES
     Requirements:
@@ -99,6 +103,17 @@ function Get-UserInput {
         } while ([string]::IsNullOrWhiteSpace($input))
         return $input
     }
+}
+
+# Asks a yes/no question, empty input means yes
+function Get-Confirmation {
+    param([string]$Prompt)
+
+    do {
+        $selection = Read-Host "$Prompt (Y/n)"
+    } while (-not [string]::IsNullOrWhiteSpace($selection) -and $selection -notmatch '^[YyNn]$')
+
+    return ($selection -notmatch '^[Nn]$')
 }
 
 function Get-PCBTemplates {
@@ -198,7 +213,6 @@ function Set-ProjectType {
     if ($ParamFirmwareProfile -eq 'esp-idf-component') {
         # The component is the repository root, the profile brings its own
         # README.md, CHANGELOG.md and .gitignore
-        Get-ChildItem -Path $workflowsDir -Filter "docs-*.yaml" | Remove-Item -Force
         foreach ($item in @('README.md', '.gitignore')) {
             if (Test-Path $item) {
                 Remove-Item -Path $item -Force
@@ -239,6 +253,61 @@ function Set-ProjectType {
     }
 
     Write-ColorOutput $GREEN "Applied project type (firmware profile: $ParamFirmwareProfile)"
+}
+
+# Configures the website of the project (GitHub Pages, GitLab Pages). The content
+# is defined in docs/pages.json, without a website its files are removed
+function Set-ProjectWebsite {
+    param(
+        [bool]$ParamHardware,
+        [bool]$ParamSoftware,
+        [string]$ParamFirmwareProfile,
+        [string]$ParamProjectName,
+        [string]$ParamDescription
+    )
+
+    if (-not $ParamHardware -and -not $ParamSoftware) {
+        foreach ($item in @('docs', 'scripts\python\build-pages.py')) {
+            if (Test-Path $item) {
+                Remove-Item -Path $item -Recurse -Force
+            }
+        }
+        Get-ChildItem -Path ".github\workflows" -Filter "docs-*.yaml" | Remove-Item -Force
+        # README badge with the link to the website and entry of the directory
+        if (Test-Path "README.md") {
+            $readmeLines = Get-Content "README.md" | Where-Object {
+                $_ -notlike '*.github.io/${GIT_REPO}/*' -and $_ -notmatch '^- \*\*`docs`\*\*'
+            }
+            $readmeLines | Set-Content "README.md"
+        }
+        Write-ColorOutput $GREEN "Removed the project website"
+        return
+    }
+
+    # The ESP-IDF component documents itself in the README.md
+    $documents = ''
+    if ($ParamSoftware) {
+        if ($ParamFirmwareProfile -eq 'esp-idf-component') {
+            $documents = "`n        `"README.md`"`n    "
+        } else {
+            $documents = "`n        `"firmware/docs/index.adoc`",`n        `"firmware/docs/*.adoc`"`n    "
+        }
+    }
+
+    $lines = @(
+        '{'
+        '    "name": "' + $ParamProjectName.Replace('\', '\\').Replace('"', '\"') + '",'
+        '    "description": "' + $ParamDescription.Replace('\', '\\').Replace('"', '\"') + '",'
+        '    "hardware": ' + $ParamHardware.ToString().ToLower() + ','
+        '    "documents": [' + $documents + ']'
+        '}'
+    )
+
+    New-Item -ItemType Directory -Force -Path "docs" | Out-Null
+    # UTF-8 without BOM, Python can not read a JSON file with a BOM
+    $pagesFile = Join-Path (Get-Location).ProviderPath "docs\pages.json"
+    [System.IO.File]::WriteAllText($pagesFile, ($lines -join "`n") + "`n", (New-Object System.Text.UTF8Encoding $false))
+    Write-ColorOutput $GREEN "Configured the project website: docs/pages.json"
 }
 
 function Show-LicenseMenu {
@@ -555,6 +624,17 @@ if ($HAS_HARDWARE) {
     Write-ColorOutput $GREEN "Selected PCB template: $PCB_MANUFACTURER - $PCB_THICKNESS - $PCB_LAYERS layers"
 }
 
+# Step 2c: Select the content of the project website
+$WEBSITE_HARDWARE = $false
+if ($HAS_HARDWARE) {
+    $WEBSITE_HARDWARE = Get-Confirmation "Publish the hardware documentation on the project website?"
+}
+$WEBSITE_SOFTWARE = Get-Confirmation "Publish the software documentation on the project website?"
+$PROJECT_DESCRIPTION = ""
+if ($WEBSITE_HARDWARE -or $WEBSITE_SOFTWARE) {
+    $PROJECT_DESCRIPTION = Get-UserInput "Enter project description for the website" -Required $false
+}
+
 # Create lowercase versions for directory names
 $PROJECT_NAME_ANCHOR = $PROJECT_NAME.ToLower() -replace '[^a-z0-9-]', '' -replace ' ', '-'
 $BOARD_NAME_ANCHOR = $BOARD_NAME.ToLower() -replace '[^a-z0-9-]', '' -replace ' ', '-'
@@ -593,6 +673,9 @@ Write-ColorOutput $GREEN "Removed local KiCad files from template"
 # Step 3a: Apply the project type
 Write-ColorOutput $BLUE "Applying project type: $PROJECT_TYPE_NAME"
 Set-ProjectType -ParamHasHardware $HAS_HARDWARE -ParamFirmwareProfile $FIRMWARE_PROFILE -ParamGitRepoLower $GIT_REPO_LOWER
+
+# Configure the project website
+Set-ProjectWebsite -ParamHardware $WEBSITE_HARDWARE -ParamSoftware $WEBSITE_SOFTWARE -ParamFirmwareProfile $FIRMWARE_PROFILE -ParamProjectName $PROJECT_NAME -ParamDescription $PROJECT_DESCRIPTION
 
 if ($HAS_HARDWARE) {
     # Step 3b: Replace PCB template with selected one
@@ -773,19 +856,10 @@ if (Test-Path "README.md") {
     Write-ColorOutput $GREEN "Updated: README.md"
 }
 
-# Step 9b: Update .github/workflows/docs-build.yaml
-Write-ColorOutput $BLUE "Updating .github/workflows/docs-build.yaml"
-$DOCUMENTATION_YAML = ".github\workflows\docs-build.yaml"
-if (Test-Path $DOCUMENTATION_YAML) {
-    (Get-Content $DOCUMENTATION_YAML) -replace '\$PROJECT_NAME', $PROJECT_NAME |
-        Set-Content $DOCUMENTATION_YAML
-    Write-ColorOutput $GREEN "Updated: $DOCUMENTATION_YAML"
-}
-
-# Step 9c: Replace all variables in template files
+# Step 9b: Replace all variables in template files
 Replace-AllVariables -ParamProjectPath (Get-Location).Path -ParamProjectName $PROJECT_NAME -ParamBoardName $BOARD_NAME -ParamDesigner $DESIGNER -ParamCompany $COMPANY -ParamRevision "1.0.0" -ParamGitUrl $GIT_URL -ParamMasterBranch $MASTER_BRANCH -ParamEmail $EMAIL -ParamGitUser $GIT_USER -ParamGitRepo $GIT_REPO
 
-# Step 9d: Create basic AsciiDoc documentation
+# Step 9c: Create basic AsciiDoc documentation
 Write-ColorOutput $BLUE "Creating AsciiDoc documentation"
 $DOCS_DIR = "firmware\docs"
 # The ESP-IDF component documents itself in the README.md

@@ -188,9 +188,9 @@ The scripts ask for the project type and keep only the directories, the firmware
 
 #### What the Script Does
 
-1. **Project metadata**: Prompts for project name, board name, designer, email, repository URL, company, main branch, target directory and the [project type](#project-types)
+1. **Project metadata**: Prompts for project name, board name, designer, email, repository URL, company, main branch, target directory, the [project type](#project-types) and the content of the [project website](#documentation)
 2. **PCB template selection** (project types with hardware): Lists the PCB templates from `Template-Project/hardware/` and applies the selected one
-3. **Project structure**: Copies the complete template (hardware, firmware, CAD, 3D print, scripts, GitHub Actions workflows, GitLab CI pipelines and agent skills), removes template artifacts such as backups, `VARIABLES.md` and the Git data of the template, and applies the project type
+3. **Project structure**: Copies the complete template (hardware, firmware, CAD, 3D print, scripts, GitHub Actions workflows, GitLab CI pipelines and agent skills), removes template artifacts such as backups, `VARIABLES.md` and the Git data of the template, applies the project type and writes the content of the website to `docs/pages.json`. Without a website it removes `docs/`, `docs-build.yaml` and `build-pages.py`
 4. **Renaming**: Renames the `hardware` directory to the lowercase board name and all `Template.*` files to `<BoardName>.*`
 5. **Metadata**: Updates the text variables in the `.kicad_pro` file (`PROJECT_NAME`, `BOARD_NAME`, `DESIGNER`, `COMPANY`, release date and revision), the sheet title of the main schematic, `kibot_main.yaml` and the workflow settings
 6. **License**: Prompts for an open source license (or no license) and downloads the license text
@@ -223,13 +223,13 @@ For automated or scripted usage, you can pipe all inputs to the initialization s
 **Windows (PowerShell):**
 
 ```powershell
-"MyProject`nMyBoard`nJohn Doe`njohn.doe@example.com`nhttps://github.com/user/repo`nMyCompany`nmain`nC:\Projects`n1`n1`n1`nn" | .\Scripts\init-project.ps1
+"MyProject`nMyBoard`nJohn Doe`njohn.doe@example.com`nhttps://github.com/user/repo`nMyCompany`nmain`nC:\Projects`n1`n1`ny`ny`nMy description`n1`nn" | .\Scripts\init-project.ps1
 ```
 
 **Linux/macOS (Bash):**
 
 ```bash
-echo -e "MyProject\nMyBoard\nJohn Doe\njohn.doe@example.com\nhttps://github.com/user/repo\nMyCompany\nmain\n/home/$(whoami)/projects\n1\n1\n1\nn" | ./Scripts/init-project.sh
+echo -e "MyProject\nMyBoard\nJohn Doe\njohn.doe@example.com\nhttps://github.com/user/repo\nMyCompany\nmain\n/home/$(whoami)/projects\n1\n1\ny\ny\nMy description\n1\nn" | ./Scripts/init-project.sh
 ```
 
 **Input Order:**
@@ -244,8 +244,11 @@ echo -e "MyProject\nMyBoard\nJohn Doe\njohn.doe@example.com\nhttps://github.com/
 8. Target directory (default: current directory)
 9. Project type selection (1-4, default: "1" for hardware, see [Project Types](#project-types))
 10. PCB template selection (number, e.g., "1" for first template). Only asked for project types with hardware, leave it out for the types 3 and 4
-11. License selection (1-11, e.g., "1" for MIT)
-12. Push to GitHub now (y/N, default: no)
+11. Hardware documentation on the [project website](#documentation) (Y/n, default: yes). Only asked for project types with hardware, leave it out for the types 3 and 4
+12. Software documentation on the project website (Y/n, default: yes)
+13. Project description for the website (optional). Only asked if the website is used, leave it out if both answers are `n`
+14. License selection (1-11, e.g., "1" for MIT)
+15. Push to GitHub now (y/N, default: no)
 
 **Note:** Empty values (just `\n` or backtick-n in PowerShell) will use the default value for that field.
 
@@ -328,7 +331,7 @@ The GitHub Actions workflows are grouped by a prefix in the file name and in the
 | ------ | ------------- | ---- | -------- |
 | `hw-` | `Hardware / ...` | KiCad project | Changes in the hardware directory |
 | `fw-` | `Firmware / ...` | Firmware and components | Changes in the firmware sources |
-| `docs-` | `Documentation / ...` | Documentation | Changes in `firmware/docs/` |
+| `docs-` | `Documentation / ...` | Project website | Changes in `docs/`, `firmware/docs/` and `README.md` |
 | `common-` | `Common / ...` | All project types | Every push and pull request |
 
 | Pipeline | GitHub Actions | GitLab CI |
@@ -362,7 +365,7 @@ Generates the hardware outputs with KiBot in the `kicad10_auto_full` container:
 - **Document titles**: The title of the schematic PDF is the `PROJECT_NAME` text variable of the root schematic. `hardware/kibot_resources/scripts/set_output_titles.py` sets the titles of the other PDF and HTML results to `<project> - <document>`, so browser tabs show the project. It also replaces the raw `RELEASE_*` variables on the KiRI revision history pages with the text from the changelog. A failed update does not stop the pipeline or the release
 - **STEP origin**: The STEP file has its origin in the center of the board outline, like the option "Board center" of the STEP export in KiCad. KiBot only offers the grid origin, the drill origin or fixed coordinates, so the pipelines (and `kibot_launch.sh`) determine the center with `hardware/kibot_resources/scripts/get_board_center.py` and pass it as `-E STEP_ORIGIN=X,Y`. Without this definition KiBot uses the grid origin of the layout
 - **Cost analysis**: Runs KiCost with the distributor API keys. Missing keys do not fail the pipeline
-- **Release** (tag pushes only): Updates `CHANGELOG.md` on the main branch, creates the GitHub/GitLab release with the outputs as ZIP file and publishes the outputs to GitHub/GitLab Pages. GitHub Pages is only updated by releases, so it always shows the state of the latest release. A failed deployment to GitHub Pages is repeated once after 60 seconds
+- **Release** (tag pushes only): Updates `CHANGELOG.md` on the main branch, creates the GitHub/GitLab release with the outputs as ZIP file and publishes the [project website](#documentation) with the outputs on GitHub/GitLab Pages. The hardware part of the website is only updated by releases, so it always shows the state of the latest release. A failed deployment to GitHub Pages is repeated once after 60 seconds
 
 **Variants**:
 
@@ -431,10 +434,35 @@ Example:
 
 ### Documentation
 
-**Trigger**: Push to `main` or `master` and pull/merge requests that change `firmware/docs/**` or the pipeline file, or manual start
+**Trigger**: Push to `main` or `master` and pull/merge requests that change `docs/**`, `firmware/docs/**`, `README.md`, `scripts/python/build-pages.py` or the pipeline file, or manual start
 
-- Converts all AsciiDoc files in `firmware/docs/` to HTML and PDF and generates a landing page
-- Publishes the result to GitHub/GitLab Pages
+Builds the website of the project with `scripts/python/build-pages.py` and publishes it on GitHub/GitLab Pages. The PCB pipeline publishes the same website for a release.
+
+| Path | Content |
+| ---- | ------- |
+| `index.html` | Start page with the links to all parts |
+| `hardware/` | Hardware outputs of the latest release. Before the first release the start page only shows a hint |
+| `software/` | Software documentation: AsciiDoc as HTML and PDF, Markdown as HTML |
+
+The initialization script asks for the content and writes it to `docs/pages.json`, which can be changed at any time:
+
+```json
+{
+    "name": "MyProject",
+    "description": "Short description for the start page",
+    "hardware": true,
+    "documents": [
+        "firmware/docs/index.adoc",
+        "firmware/docs/*.adoc"
+    ]
+}
+```
+
+- `hardware`: `false` leaves the hardware outputs out
+- `documents`: Paths or glob patterns of the AsciiDoc and Markdown files in the order of the start page. An empty list leaves the software documentation out. The ESP-IDF component uses its `README.md`
+- The title of an entry is the first heading of the document. The description is the attribute `:description:` (AsciiDoc) or the first sentence (Markdown)
+- Add new directories with documents to the `paths` of `docs-build.yaml` and the `changes` of `documentation.gitlab-ci.yml`, otherwise a change there does not start the pipeline
+- GitHub Pages must be enabled once, see [GitHub Secrets Configuration](#github-secrets-configuration). GitLab needs version 17.6 or later for the website of a release
 
 ### Code Style Check
 

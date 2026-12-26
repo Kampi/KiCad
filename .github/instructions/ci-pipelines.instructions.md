@@ -21,9 +21,10 @@ Every pipeline exists for GitHub Actions and GitLab CI. Change both files togeth
 - Add new GitLab pipelines to the `include:` list of `Template-Project/.gitlab-ci.yml`
 - File names: lowercase with hyphens, `.yaml` for GitHub Actions, `.gitlab-ci.yml` for GitLab CI
 - GitHub Actions workflows are grouped by area: file prefix `hw-`, `fw-`, `docs-` or `common-` and the matching workflow name `Hardware / ...`, `Firmware / ...`, `Documentation / ...` or `Common / ...`
-- The init scripts select the workflows by these names: `hw-*.yaml` is removed without hardware, `fw-platformio.yaml` and `fw-esp-component*.yaml` without the matching firmware profile, `docs-*.yaml` for the ESP-IDF component. Update `Set-ProjectType` / `apply_project_type` when adding or renaming a workflow
+- The init scripts select the workflows by these names: `hw-*.yaml` is removed without hardware, `fw-platformio.yaml` and `fw-esp-component*.yaml` without the matching firmware profile, `docs-*.yaml` without a project website. Update `Set-ProjectType` / `apply_project_type` and `Set-ProjectWebsite` / `configure_website` when adding or renaming a workflow
 - Restrict `hw-` and `fw-` workflows with `paths` filters to their area. Path filters are not evaluated for tag pushes
-- `hw-pcb.yaml` is not triggered by the main branch. A release is built by its tag, and GitHub Pages is only deployed by tag runs, so it always shows the latest release. Don't add `main` / `master` to its branch triggers
+- `hw-pcb.yaml` is not triggered by the main branch. A release is built by its tag, so the hardware on GitHub Pages always shows the latest release. Don't add `main` / `master` to its branch triggers
+- The project website is built by `scripts/python/build-pages.py` and configured in `docs/pages.json`. Two pipelines publish it: the PCB pipeline for a release and the documentation pipeline for changes on the main branch, which takes the hardware outputs from the latest release. Both must build the complete website, because a deployment replaces the previous one
 - `fw-platformio.yaml` and `fw-esp-component.yaml` have no GitLab CI pipeline yet
 - `hw-check.yaml` runs `scripts/python/check-hardware.py`, which implements the footprint checks of the [project guidelines](../../AGENTS.md) (component type) for the generated projects. Keep the rules of the script and of the guidelines in sync
 - Every file starts with the header comment block (Trigger, Function, Variables, Secrets). Keep it up to date

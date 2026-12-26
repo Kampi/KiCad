@@ -32,7 +32,7 @@ The scripts replace these `${NAME}` placeholders in every text file of the new p
 | `RELEASE_DATE`, `RELEASE_DATE_NUM` | Current date as `dd-MMM-yyyy` and `yyyy-MM-dd` |
 | `LICENSE_BADGE`, `LICENSE_LINK` | License badge and link (project README only) |
 
-Further global variables: `PROJECT_TYPE`, `PROJECT_TYPE_NAME`, `HAS_HARDWARE`, `FIRMWARE_PROFILE`, `TARGET_DIR`, `TEMPLATE_PATH`, `KICAD_LIBRARY`, `PROJECT_PATH`, `CURRENT_DATE`, `CURRENT_YEAR`, `LICENSE_NAME`, `LICENSE_KEY`, `LICENSE_SELECTION`, `PCB_FILENAME`, `PCB_MANUFACTURER`, `PCB_THICKNESS`, `PCB_LAYERS`.
+Further global variables: `PROJECT_TYPE`, `PROJECT_TYPE_NAME`, `HAS_HARDWARE`, `FIRMWARE_PROFILE`, `TARGET_DIR`, `TEMPLATE_PATH`, `KICAD_LIBRARY`, `PROJECT_PATH`, `CURRENT_DATE`, `CURRENT_YEAR`, `LICENSE_NAME`, `LICENSE_KEY`, `LICENSE_SELECTION`, `PCB_FILENAME`, `PCB_MANUFACTURER`, `PCB_THICKNESS`, `PCB_LAYERS`, `WEBSITE_HARDWARE`, `WEBSITE_SOFTWARE`, `PROJECT_DESCRIPTION`.
 
 Don't use the placeholder names in template files for anything else, e.g. KiCad text variables, because the scripts would replace them.
 
@@ -50,8 +50,11 @@ A new project metadata field needs: the prompt in both scripts, the placeholder 
 8. Target directory (default: current directory)
 9. Project type selection (1-4, default: 1)
 10. PCB template selection (number, project types with hardware only)
-11. License selection (1-11)
-12. Push to GitHub now (y/N)
+11. Hardware documentation on the project website (Y/n, project types with hardware only)
+12. Software documentation on the project website (Y/n)
+13. Project description for the website (optional, only if the website is used)
+14. License selection (1-11)
+15. Push to GitHub now (y/N)
 
 When adding, removing or reordering a prompt, update this list, the header comments of both scripts and the "Non-Interactive Usage" section of [README.md](../../README.md) (both example commands and the input order). Empty input uses the default value.
 
@@ -66,8 +69,9 @@ When adding, removing or reordering a prompt, update this list, the header comme
 
 - The firmware profiles are the directories in `Template-Project/firmware/`. `apply_project_type` / `Set-ProjectType` moves the selected profile to `firmware/` (ESP-IDF component: to the repository root), removes the other profiles and removes the workflows, directories and skills of the other project types
 - All steps that change the KiCad project run only with `HAS_HARDWARE`
+- `configure_website` / `Set-ProjectWebsite` writes the content of the project website to `docs/pages.json`. Without a website it removes `docs/`, `scripts/python/build-pages.py`, the `docs-*.yaml` workflows and the README badge
 - A new firmware profile needs: the directory in `Template-Project/firmware/`, the menu entry and the mapping in both scripts, its `fw-` workflows and the documentation in [README.md](../../README.md) (Project Types, CI/CD Pipelines)
 
 ## Testing
 
-Run both scripts interactively and non-interactively with empty optional fields, special characters in names, `main` and `master` as main branch, every PCB template and every project type.
+Run both scripts interactively and non-interactively with empty optional fields, special characters in names, `main` and `master` as main branch, every PCB template, every project type and with and without the project website.
