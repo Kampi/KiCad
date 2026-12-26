@@ -343,6 +343,8 @@ The GitHub Actions workflows are grouped by a prefix in the file name and in the
 | ESP-IDF component | `fw-esp-component.yaml` | - |
 | Component release (ESP-IDF) | `fw-esp-component-release.yaml` | `esp-component-release.gitlab-ci.yml` |
 
+Dependabot (`Template-Project/.github/dependabot.yml`) opens one pull request per month with the updates of the GitHub Actions used in the workflows. It is GitHub only and starts as soon as the file is on the default branch. `hw-pcb.yaml` and the release jobs do not run for pull requests, so check the release notes of major updates before merging and the PCB pipeline on the next development branch.
+
 ### PCB
 
 **Trigger**: Push to `dev` or a development branch `x.y.z_Dev` / `x.y_Dev`, push of a version tag `x.y.z`, or manual start. The GitHub workflow only runs for branch pushes that change the hardware directory or `hw-pcb.yaml`. Tag pushes always start it
