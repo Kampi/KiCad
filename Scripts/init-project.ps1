@@ -78,6 +78,26 @@ $RED = "$ESC[31m"
 $BLUE = "$ESC[34m"
 $NC = "$ESC[0m"
 
+# Windows PowerShell reads and writes text files with the ANSI code page by default.
+# The template files are UTF-8 without BOM, so all text files use these two functions
+function Read-TextFile {
+    param([string]$Path)
+
+    # .NET doesn't know the current location of PowerShell
+    $fullPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Path)
+    return [System.IO.File]::ReadAllText($fullPath)
+}
+
+function Write-TextFile {
+    param(
+        [string]$Path,
+        [string]$Content
+    )
+
+    $fullPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Path)
+    [System.IO.File]::WriteAllText($fullPath, $Content, (New-Object System.Text.UTF8Encoding $false))
+}
+
 function Write-ColorOutput {
     param([string]$Color, [string]$Message)
     Write-Host "${Color}${Message}${NC}"
@@ -227,8 +247,8 @@ function Set-ProjectType {
 
         $formatWorkflow = Join-Path $workflowsDir "fw-format.yaml"
         if (Test-Path $formatWorkflow) {
-            (Get-Content $formatWorkflow -Raw) -replace '(?m)^  source_dirs: [^\r\n]*', '  source_dirs: src include examples' |
-                Set-Content $formatWorkflow -NoNewline
+            $formatContent = (Read-TextFile $formatWorkflow) -replace '(?m)^  source_dirs: [^\r\n]*', '  source_dirs: src include examples'
+            Write-TextFile $formatWorkflow $formatContent
         }
     } else {
         # The selected profile becomes the content of firmware/
@@ -240,7 +260,7 @@ function Set-ProjectType {
 
     # README badges of removed workflows
     if (Test-Path "README.md") {
-        $readmeLines = Get-Content "README.md"
+        $readmeLines = (Read-TextFile "README.md") -split '\r?\n'
         foreach ($workflowName in @('hw-pcb.yaml', 'fw-platformio.yaml', 'fw-esp-component.yaml')) {
             if (-not (Test-Path (Join-Path $workflowsDir $workflowName))) {
                 $readmeLines = $readmeLines | Where-Object { $_ -notlike "*actions/workflows/$workflowName*" }
@@ -249,7 +269,7 @@ function Set-ProjectType {
         if (-not $ParamHasHardware) {
             $readmeLines = $readmeLines | Where-Object { $_ -notmatch '^- \*\*`(3d-print|cad|\$\{BOARD_NAME_LOWER\})`\*\*' }
         }
-        $readmeLines | Set-Content "README.md"
+        Write-TextFile "README.md" ($readmeLines -join [Environment]::NewLine)
     }
 
     Write-ColorOutput $GREEN "Applied project type (firmware profile: $ParamFirmwareProfile)"
@@ -275,10 +295,10 @@ function Set-ProjectWebsite {
         Get-ChildItem -Path ".github\workflows" -Filter "docs-*.yaml" | Remove-Item -Force
         # README badge with the link to the website and entry of the directory
         if (Test-Path "README.md") {
-            $readmeLines = Get-Content "README.md" | Where-Object {
+            $readmeLines = (Read-TextFile "README.md") -split '\r?\n' | Where-Object {
                 $_ -notlike '*.github.io/${GIT_REPO}/*' -and $_ -notmatch '^- \*\*`docs`\*\*'
             }
-            $readmeLines | Set-Content "README.md"
+            Write-TextFile "README.md" ($readmeLines -join [Environment]::NewLine)
         }
         Write-ColorOutput $GREEN "Removed the project website"
         return
@@ -306,7 +326,7 @@ function Set-ProjectWebsite {
     New-Item -ItemType Directory -Force -Path "docs" | Out-Null
     # UTF-8 without BOM, Python can not read a JSON file with a BOM
     $pagesFile = Join-Path (Get-Location).ProviderPath "docs\pages.json"
-    [System.IO.File]::WriteAllText($pagesFile, ($lines -join "`n") + "`n", (New-Object System.Text.UTF8Encoding $false))
+    Write-TextFile $pagesFile (($lines -join "`n") + "`n")
     Write-ColorOutput $GREEN "Configured the project website: docs/pages.json"
 }
 
@@ -349,7 +369,7 @@ function Update-KiCadTextVariables {
     }
     
     # Read the JSON file
-    $jsonContent = Get-Content $KicadProFile -Raw | ConvertFrom-Json
+    $jsonContent = Read-TextFile $KicadProFile | ConvertFrom-Json
     
     # Update text_variables
     if ($null -eq $jsonContent.text_variables) {
@@ -382,7 +402,7 @@ function Update-KiCadTextVariables {
     }
     
     # Write back to file with proper formatting
-    $jsonContent | ConvertTo-Json -Depth 100 | Set-Content $KicadProFile
+    Write-TextFile $KicadProFile (($jsonContent | ConvertTo-Json -Depth 100) + [Environment]::NewLine)
     
     Write-ColorOutput $GREEN "Updated text_variables in: $KicadProFile"
 }
@@ -426,12 +446,12 @@ function Download-License {
         $content = Invoke-WebRequest -Uri $url -UseBasicParsing | Select-Object -ExpandProperty Content
         $content = $content -replace '\[year\]', $Year
         $content = $content -replace '\[fullname\]', $Author
-        $content | Out-File -FilePath $Destination -Encoding UTF8
+        Write-TextFile $Destination $content
         Write-ColorOutput $GREEN "License file created: $Destination"
     } catch {
         Write-ColorOutput $YELLOW "Failed to download license template from $url"
         Write-ColorOutput $YELLOW "Creating placeholder license file"
-        "LICENSE PLACEHOLDER - Please replace with actual license text" | Out-File -FilePath $Destination -Encoding UTF8
+        Write-TextFile $Destination ("LICENSE PLACEHOLDER - Please replace with actual license text" + [Environment]::NewLine)
         Write-ColorOutput $GREEN "Placeholder license file created: $Destination"
     }
 }
@@ -463,8 +483,8 @@ function Replace-AllVariables {
     $companyValue = if ([string]::IsNullOrWhiteSpace($ParamCompany)) { "" } else { $ParamCompany }
     
     # Create lowercase anchor for Markdown ToC
-    $projectNameAnchor = $ParamProjectName.ToLower() -replace '[^a-z0-9-]', '' -replace ' ', '-'
-    $boardNameAnchor = $ParamBoardName.ToLower() -replace '[^a-z0-9-]', '' -replace ' ', '-'
+    $projectNameAnchor = $ParamProjectName.ToLower() -replace ' ', '-' -replace '[^a-z0-9-]', ''
+    $boardNameAnchor = $ParamBoardName.ToLower() -replace ' ', '-' -replace '[^a-z0-9-]', ''
     $boardNameLower = $ParamBoardName.ToLower()
 
     # Repository name as C identifier (file names, functions, CMake variables)
@@ -502,7 +522,7 @@ function Replace-AllVariables {
     } | ForEach-Object {
         try {
             # Try to read as text file
-            $content = Get-Content -Path $_.FullName -Raw -ErrorAction Stop
+            $content = Read-TextFile $_.FullName
             
             # Replace all variables
             $modified = $false
@@ -539,7 +559,7 @@ function Replace-AllVariables {
             
             # Write back if modified
             if ($modified) {
-                Set-Content -Path $_.FullName -Value $content -NoNewline -Encoding UTF8
+                Write-TextFile $_.FullName $content
             }
         } catch {
             # Skip binary files or files we can't read
@@ -636,8 +656,8 @@ if ($WEBSITE_HARDWARE -or $WEBSITE_SOFTWARE) {
 }
 
 # Create lowercase versions for directory names
-$PROJECT_NAME_ANCHOR = $PROJECT_NAME.ToLower() -replace '[^a-z0-9-]', '' -replace ' ', '-'
-$BOARD_NAME_ANCHOR = $BOARD_NAME.ToLower() -replace '[^a-z0-9-]', '' -replace ' ', '-'
+$PROJECT_NAME_ANCHOR = $PROJECT_NAME.ToLower() -replace ' ', '-' -replace '[^a-z0-9-]', ''
+$BOARD_NAME_ANCHOR = $BOARD_NAME.ToLower() -replace ' ', '-' -replace '[^a-z0-9-]', ''
 $BOARD_NAME_LOWER = $BOARD_NAME.ToLower()
 $GIT_REPO_LOWER = $GIT_REPO.ToLower() -replace '-', '_'
 
@@ -700,8 +720,10 @@ if ($HAS_HARDWARE) {
     # Replace "Template" with BOARD_NAME in the PCB file
     Write-ColorOutput $BLUE "Updating board name in PCB file"
     if (Test-Path $TARGET_PCB) {
-        (Get-Content $TARGET_PCB) -replace 'BOARD_NAME" "Template"', "BOARD_NAME`" `"$BOARD_NAME`"" | Set-Content $TARGET_PCB
-        (Get-Content $TARGET_PCB) -replace 'PROJECT_NAME" "Template"', "PROJECT_NAME`" `"$PROJECT_NAME`"" | Set-Content $TARGET_PCB
+        $pcbContent = Read-TextFile $TARGET_PCB
+        $pcbContent = $pcbContent -replace 'BOARD_NAME" "Template"', "BOARD_NAME`" `"$BOARD_NAME`""
+        $pcbContent = $pcbContent -replace 'PROJECT_NAME" "Template"', "PROJECT_NAME`" `"$PROJECT_NAME`""
+        Write-TextFile $TARGET_PCB $pcbContent
         Write-ColorOutput $GREEN "Updated BOARD_NAME and PROJECT_NAME in PCB file"
     }
 
@@ -734,15 +756,16 @@ if ($HAS_HARDWARE) {
         # Update Sheet Title in main schematic file
         $MAIN_SCH = "$BOARD_NAME.kicad_sch"
         if (Test-Path $MAIN_SCH) {
-            (Get-Content $MAIN_SCH) -replace '\(title "Template"\)', "(title `"$BOARD_NAME`")" | Set-Content $MAIN_SCH
+            $schContent = (Read-TextFile $MAIN_SCH) -replace '\(title "Template"\)', "(title `"$BOARD_NAME`")"
+            Write-TextFile $MAIN_SCH $schContent
             Write-ColorOutput $GREEN "  Updated Sheet Title in: $MAIN_SCH"
         }
 
         # Sheet instances (page numbers) are stored per project name
         Get-ChildItem -Filter "*.kicad_sch" | ForEach-Object {
-            $text = [System.IO.File]::ReadAllText($_.FullName)
+            $text = Read-TextFile $_.FullName
             $updated = $text.Replace('(project "Template"', "(project `"$BOARD_NAME`"")
-            if ($updated -ne $text) { [System.IO.File]::WriteAllText($_.FullName, $updated) }
+            if ($updated -ne $text) { Write-TextFile $_.FullName $updated }
         }
         Write-ColorOutput $GREEN "  Updated project name in the schematic sheets"
     
@@ -761,13 +784,13 @@ if ($HAS_HARDWARE) {
     $KIBOT_MAIN = Join-Path $BOARD_NAME_LOWER "kibot_yaml\kibot_main.yaml"
     if (Test-Path $KIBOT_MAIN) {
         $COMPANY_VALUE_KIBOT = if ([string]::IsNullOrWhiteSpace($COMPANY)) { "" } else { $COMPANY }
-        (Get-Content $KIBOT_MAIN -Raw) `
+        $kibotContent = (Read-TextFile $KIBOT_MAIN) `
             -replace "PROJECT_NAME: Project", "PROJECT_NAME: $PROJECT_NAME" `
             -replace "BOARD_NAME: Board", "BOARD_NAME: $BOARD_NAME" `
             -replace "COMPANY: Kampis-Elektroecke", "COMPANY: $COMPANY_VALUE_KIBOT" `
             -replace "DESIGNER: Daniel Kampert", "DESIGNER: $DESIGNER" `
-            -replace "GIT_URL: 'https://github.com/Kampi/KiCad'", "GIT_URL: '$GIT_URL'" |
-            Set-Content $KIBOT_MAIN
+            -replace "GIT_URL: 'https://github.com/Kampi/KiCad'", "GIT_URL: '$GIT_URL'"
+        Write-TextFile $KIBOT_MAIN $kibotContent
         Write-ColorOutput $GREEN "Updated: $KIBOT_MAIN"
     }
 }
@@ -778,7 +801,7 @@ $WORKFLOWS_DIR = ".github\workflows"
 if (Test-Path $WORKFLOWS_DIR) {
     Get-ChildItem -Path $WORKFLOWS_DIR -Filter "*.yaml" | ForEach-Object {
         $workflowFile = $_.FullName
-        $workflowContent = Get-Content $workflowFile -Raw
+        $workflowContent = Read-TextFile $workflowFile
         
         # Update all occurrences of master_branch
         $workflowContent = $workflowContent -replace 'master_branch: main', "master_branch: $MASTER_BRANCH"
@@ -796,7 +819,7 @@ if (Test-Path $WORKFLOWS_DIR) {
             $workflowContent = $workflowContent -replace '\$NAMESPACE', $GIT_USER
         }
         
-        $workflowContent | Set-Content $workflowFile
+        Write-TextFile $workflowFile $workflowContent
         Write-ColorOutput $GREEN "Updated: $($_.Name)"
     }
 }
@@ -825,15 +848,15 @@ if ($LICENSE_NAME -ne "None") {
 Write-ColorOutput $BLUE "Updating .github/.commit-msg-template"
 $COMMIT_TEMPLATE = ".github\.commit-msg-template"
 if (Test-Path $COMMIT_TEMPLATE) {
-    (Get-Content $COMMIT_TEMPLATE) -replace 'Signed-off-by:.*', "Signed-off-by: $DESIGNER <$EMAIL>" |
-        Set-Content $COMMIT_TEMPLATE
+    $commitContent = (Read-TextFile $COMMIT_TEMPLATE) -replace 'Signed-off-by:[^\r\n]*', "Signed-off-by: $DESIGNER <$EMAIL>"
+    Write-TextFile $COMMIT_TEMPLATE $commitContent
     Write-ColorOutput $GREEN "Updated: $COMMIT_TEMPLATE"
 }
 
 # Step 9: Update README.md
 Write-ColorOutput $BLUE "Updating README.md"
 if (Test-Path "README.md") {
-    $content = Get-Content "README.md" -Raw
+    $content = Read-TextFile "README.md"
     $content = $content -replace '"\$Project"', $PROJECT_NAME
     $content = $content -replace '"\$User"', $GIT_USER
     $content = $content -replace '"\$Designer"', $DESIGNER
@@ -849,10 +872,10 @@ if (Test-Path "README.md") {
     $content = $content -replace '\$\{GIT_URL\}', $GIT_URL_CLEAN
     $content = $content -replace 'https://github\.com/"\$User"/"\$Project"', $GIT_URL_CLEAN
     
-    $PROJECT_LOWER = $PROJECT_NAME.ToLower() -replace '[^a-z0-9-]', '' -replace ' ', '-'
+    $PROJECT_LOWER = $PROJECT_NAME.ToLower() -replace ' ', '-' -replace '[^a-z0-9-]', ''
     $content = $content -replace '#"\$project"', "#$PROJECT_LOWER"
     
-    $content | Set-Content "README.md"
+    Write-TextFile "README.md" $content
     Write-ColorOutput $GREEN "Updated: README.md"
 }
 
@@ -939,7 +962,7 @@ TBD - Add testing procedures and validation criteria
 
 |===
 "@
-    $asciidocContent | Out-File -FilePath "$DOCS_DIR\index.adoc" -Encoding UTF8
+    Write-TextFile "$DOCS_DIR\index.adoc" ($asciidocContent + [Environment]::NewLine)
     Write-ColorOutput $GREEN "Created: $DOCS_DIR\index.adoc"
 }
 
