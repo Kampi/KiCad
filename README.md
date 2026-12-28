@@ -471,7 +471,7 @@ The initialization script asks for the content and writes it to `docs/pages.json
 - Builds AStyle and runs `scripts/bash/check-format.sh` in dry-run mode. Style violations are reported, files are not changed
 - The GitHub workflow checks the directories from `source_dirs` (`firmware`, for the ESP-IDF component `src include examples`). Without arguments the script checks `src` and `include`
 - GitLab only: `west-clang-format.gitlab-ci.yml` checks Zephyr/West based firmware with clang-format instead of AStyle. It runs `scripts/bash/check-clang-format.sh` for the directories from `SOURCE_DIRS` (`firmware`). The job only exists in repositories with a West manifest (`west.yml`), a West workspace is not needed
-- The style for Zephyr/West based firmware is stored in `scripts/config/.clang-format`: the rules of the Zephyr project with an indentation of 4 spaces instead of tabs. Copy the file as `.clang-format` to the root of the West application, then clangd and clang-format use it in the editor. It requires clang-format 16 or later
+- The style for Zephyr/West based firmware is stored in `scripts/config/.clang-format`: the rules of the Zephyr project with an indentation of 8 spaces instead of tabs. Copy the file as `.clang-format` to the root of the West application, then clangd and clang-format use it in the editor. It requires clang-format 16 or later
 - A West based project is checked by both GitLab jobs. Remove `astyle.gitlab-ci.yml` from the `include:` list of `.gitlab-ci.yml` in such a project, because the AStyle rules differ from the clang-format rules
 
 ### PlatformIO Firmware
