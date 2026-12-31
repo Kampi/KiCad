@@ -1,0 +1,133 @@
+(footprint "0906-1-15-20-75-14-11-0"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Mill-Max 0906-1-15-20-75-14-11-0 spring loaded pin (pogo pin), THT, 4.5 mm above the board, stroke 1.4 mm, tail 0.43 mm, mounting hole 0.51 mm minimum, https://www.mill-max.com/products/datasheet/0906-1-15-20-75-14-11-0")
+	(tags "Mill-Max 0906 pogo pin spring loaded contact THT")
+	(property "Reference" "REF**"
+		(at 0 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "511f0a79-00b8-43eb-ab73-62e25618a3f9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "0906-1-15-20-75-14-11-0"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "f7ebafd9-807c-45e3-98bd-2d3d3bd74b55")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.mill-max.com/products/datasheet/0906-1-15-20-75-14-11-0"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bb3e0278-a041-4d04-ac20-b10b3b27657a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6cf70844-a05d-4716-bf77-80e5aace0333")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 1.42 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "6d335abc-2118-4067-94bc-3d30e2bfaabe")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 1.75 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "5a97cdee-1247-45da-9ddf-cd53b7c3e476")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.915 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "aac2ca37-eabc-42dd-a429-8a31b8f00508")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.534 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "f05c770b-0cef-43c1-993e-ed60ecb38130")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "91e3207d-21f3-444b-9023-2435431520c5")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.4 2.4)
+		(drill 0.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1a2e0655-e958-460c-83b0-8c1bcda695b2")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_LIBRARY}/3D/Mill-Max/0906-1-15-20-75-14-11-0.stp"
+		(offset
+			(xyz 0 0 -1.753)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 90 0)
+		)
+	)
+)
