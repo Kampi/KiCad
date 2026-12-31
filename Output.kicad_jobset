@@ -183,7 +183,7 @@
           "Footprint",
           "Wert",
           "Datenblatt",
-          "Config",
+          "config",
           "mouser#"
         ],
         "fields_ordered": [
@@ -196,7 +196,7 @@
           "Footprint",
           "__Value",
           "__Datasheet",
-          "__Config",
+          "__config",
           "__mouser#"
         ],
         "filter_string": "",

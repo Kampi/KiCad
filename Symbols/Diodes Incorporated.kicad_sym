@@ -672,7 +672,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "20V Vds, 6.5A Id, N-Channel MOSFET, SOT-23"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

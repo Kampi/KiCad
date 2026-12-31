@@ -35,7 +35,7 @@ FOOTPRINT_VERSION = "20260206"
 
 STANDARD_FIELDS = {"Reference", "Value", "Footprint", "Datasheet", "Description",
                    "ki_keywords", "ki_fp_filters", "ki_locked"}
-ORDER_FIELDS = {"manf", "manf#", "mouser#", "tme#", "alt_manf", "alt_manf#", "Config", "assembly"}
+ORDER_FIELDS = {"manf", "manf#", "mouser#", "tme#", "alt_manf", "alt_manf#", "config", "assembly"}
 
 # Libraries without real parts: no courtyard, 3D model or component type needed
 SPECIAL_LIBRARIES = {"FabDrawings", "Mounting Hole", "Testpoints", "Edge", "CapSense", "Antenna"}
