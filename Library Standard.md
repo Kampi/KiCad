@@ -46,7 +46,7 @@ only these field names, the KiBot outputs and KiCost read them (see
 | `manf`, `manf#` | Manufacturer and manufacturer part number |
 | `mouser#`, `tme#` | Order number at Mouser or TME |
 | `alt_manf`, `alt_manf#` | Second source |
-| `Config`, `assembly` | Assembly variants and loose supplied parts, set in the project, not in the library |
+| `config`, `assembly` | Assembly variants and loose supplied parts, set in the project, not in the library |
 
 No other fields (no `Mfr.`, `Mfr. No.`, `Distributor`, `Order Number`, `Height`, ...). Field values have no leading
 or trailing spaces.

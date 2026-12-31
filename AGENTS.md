@@ -61,6 +61,11 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
 ## Symbols and Footprints
 
 - Follow [Library Standard.md](Library%20Standard.md) when creating or changing a symbol, footprint or 3D model
+- Place the supply pins (top) and the GND pins including the exposed pad (bottom) of a symbol symmetrically around the Y axis,
+  each row on its own: one pin at x = 0, two pins at x = -1.27 mm and x = 1.27 mm (half of the 2.54 mm grid), three pins at
+  x = -2.54 mm, 0 and 2.54 mm. Example: GND and EP of `Texas Instruments:BQ25172`
+- Symbols of ICs: Place the Reference (`IC?`) above the upper left corner of the body and the Value below the lower left corner,
+  both left-aligned at the left edge of the body. The Value must not cover pins or pin numbers, make the body wider if it does
 - Run `python3 Scripts/check-library.py` afterwards. It must not report new errors. Check its warnings against the
   datasheet of the part
 - The component type (`attr`) of a footprint must match its part: `through_hole` for leaded parts, `smd` for surface mount parts.
@@ -78,7 +83,7 @@ A new rule file needs the `description` and `applyTo` front matter and a row in 
   - Symbol `Connector:TestPoint`, footprint `Testpoints_Kampi:TestPoint_Pad_1.0x1.0mm`
   - Schematic: Reference and Value visible with the text size 1.27 mm. The Value is `~`, not empty
   - Excluded from the BoM and from the position files, in the schematic and in the layout, and not marked as DNP
-  - No `Config` field: a test point with an assembly option lets KiBot crash in the assembly document (`pop from empty list`)
+  - No `config` field: a test point with an assembly option lets KiBot crash in the assembly document (`pop from empty list`)
   - Layout: Reference visible on `F.Silkscreen` with the text size 0.8 mm and the thickness 0.12 mm, Value hidden on `F.Fab`
 - KiBot groups the components of the BoM by `Value` and `manf#`, an empty `manf#` matches every other one. Two different parts with
   the same Value end up in one row with the order data of only one of them (e.g. a LoRa module `LoRa` as second LED `LoRa`).
