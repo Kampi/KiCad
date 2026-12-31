@@ -465,13 +465,24 @@ download_license() {
         return
     fi
     
-    local url="https://raw.githubusercontent.com/licenses/license-templates/master/templates/${license_key}.txt"
+    # The key is the name of the license at opensource.org (gpl-3-0), the file is
+    # named after the SPDX identifier (gpl-3.0)
+    local license_id="${license_key/%-0/.0}"
+    local url="https://raw.githubusercontent.com/github/choosealicense.com/gh-pages/_licenses/${license_id}.txt"
+    local license_text
     
-    if curl -sSL "$url" -o "$destination" 2>/dev/null; then
+    # -f: an HTTP error must not end up as license text
+    if license_text=$(curl -fsSL "$url" 2>/dev/null) && [ -n "$license_text" ]; then
         # Replace placeholders
-        sed -i "s/\[year\]/$year/g" "$destination"
-        sed -i "s/\[fullname\]/$copyright_holder/g" "$destination"
-        sed -i "s/\[email\]//g" "$destination"
+        license_text=${license_text//\[year\]/"$year"}
+        license_text=${license_text//\[fullname\]/"$copyright_holder"}
+        # Remove the description of the license (YAML front matter) before the text
+        printf '%s\n' "$license_text" | awk '
+            NR == 1 && /^---$/ { state = 1; next }
+            state == 1 { if (/^---$/) state = 2; next }
+            state == 2 && /^$/ { next }
+            { state = 0; print }
+        ' > "$destination"
         print_color "$GREEN" "License file created: $destination"
     else
         print_color "$YELLOW" "Failed to download license template from $url"

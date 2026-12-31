@@ -440,12 +440,16 @@ function Download-License {
         return
     }
     
-    $url = "https://raw.githubusercontent.com/licenses/license-templates/master/templates/$LicenseKey.txt"
+    # The key is the name of the license at opensource.org (gpl-3-0), the file is
+    # named after the SPDX identifier (gpl-3.0)
+    $licenseId = $LicenseKey -replace '-0$', '.0'
+    $url = "https://raw.githubusercontent.com/github/choosealicense.com/gh-pages/_licenses/$licenseId.txt"
     
     try {
         $content = Invoke-WebRequest -Uri $url -UseBasicParsing | Select-Object -ExpandProperty Content
-        $content = $content -replace '\[year\]', $Year
-        $content = $content -replace '\[fullname\]', $Author
+        # Remove the description of the license (YAML front matter) before the text
+        $content = $content -replace '\A---\r?\n[\s\S]*?\n---\r?\n(?:[ \t]*\r?\n)*', ''
+        $content = $content.Replace('[year]', $Year).Replace('[fullname]', $Author)
         Write-TextFile $Destination $content
         Write-ColorOutput $GREEN "License file created: $Destination"
     } catch {
