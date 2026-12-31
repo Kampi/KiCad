@@ -136,7 +136,7 @@ get_pcb_templates() {
                 templates+=("$filename|$manufacturer|$thickness|$layers")
                 display_names+=("$manufacturer - $thickness - $layers layers")
             fi
-        done < <(find "$hardware_path" -maxdepth 1 -name "Template - *.kicad_pcb" -print0)
+        done < <(find "$hardware_path" -maxdepth 1 -name "Template - *.kicad_pcb" -print0 | LC_ALL=C sort -z)
     fi
     
     # Export arrays for use in main script
@@ -735,6 +735,13 @@ if [ "$HAS_HARDWARE" = true ]; then
     # Remove all Template - * files related to PCB templates (.kicad_pcb, .kicad_pro, .kicad_prl)
     find . -maxdepth 1 \( -name "Template - *.kicad_pcb" -o -name "Template - *.kicad_pro" \) -type f -delete
     print_color "$GREEN" "Cleaned up unused PCB template files"
+
+    # Set the board thickness of the selected template in the fabrication notes
+    if [[ "$PCB_THICKNESS" =~ ^([0-9]+(\.[0-9]+)?)mm$ ]] && [ -f "Template.kicad_pro" ]; then
+        local_board_thickness=$(LC_ALL=C printf '%.3f' "${BASH_REMATCH[1]}")
+        sed -i -E "s/(BOARD THICKNESS(\\\\t)+)[0-9.]+ mm/\1$local_board_thickness mm/" "Template.kicad_pro"
+        print_color "$GREEN" "Updated the board thickness in the fabrication notes"
+    fi
 
     # Replace "Template" with BOARD_NAME in the PCB file
     print_color "$BLUE" "Updating board name in PCB file"

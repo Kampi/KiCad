@@ -140,7 +140,7 @@ function Get-PCBTemplates {
     param([string]$HardwarePath)
     
     $templates = @()
-    $templateFiles = Get-ChildItem -Path $HardwarePath -Filter "Template - *.kicad_pcb" -ErrorAction SilentlyContinue
+    $templateFiles = Get-ChildItem -Path $HardwarePath -Filter "Template - *.kicad_pcb" -ErrorAction SilentlyContinue | Sort-Object -Property Name
     
     foreach ($file in $templateFiles) {
         if ($file.Name -match '^Template - ([^_]+)_([^_]+)_(\d+)-layer\.kicad_pcb$') {
@@ -720,6 +720,16 @@ if ($HAS_HARDWARE) {
     # Remove all Template - *.kicad_pcb files and their associated project files
     Get-ChildItem -Filter "Template - *" | Where-Object { $_.Extension -in @('.kicad_pcb', '.kicad_pro', '.kicad_prl') } | Remove-Item
     Write-ColorOutput $GREEN "Cleaned up unused PCB template files"
+
+    # Set the board thickness of the selected template in the fabrication notes
+    if (($PCB_THICKNESS -match '^(\d+(\.\d+)?)mm$') -and (Test-Path "Template.kicad_pro")) {
+        $culture = [System.Globalization.CultureInfo]::InvariantCulture
+        $boardThickness = [double]::Parse($matches[1], $culture).ToString("0.000", $culture)
+        $projectContent = Read-TextFile "Template.kicad_pro"
+        $projectContent = $projectContent -replace '(BOARD THICKNESS(\\t)+)[0-9.]+ mm', "`${1}$boardThickness mm"
+        Write-TextFile "Template.kicad_pro" $projectContent
+        Write-ColorOutput $GREEN "Updated the board thickness in the fabrication notes"
+    }
 
     # Replace "Template" with BOARD_NAME in the PCB file
     Write-ColorOutput $BLUE "Updating board name in PCB file"

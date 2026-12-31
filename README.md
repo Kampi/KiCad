@@ -243,7 +243,7 @@ echo -e "MyProject\nMyBoard\nJohn Doe\njohn.doe@example.com\nhttps://github.com/
 7. Main branch name (default: "main")
 8. Target directory (default: current directory)
 9. Project type selection (1-4, default: "1" for hardware, see [Project Types](#project-types))
-10. PCB template selection (number, e.g., "1" for first template). Only asked for project types with hardware, leave it out for the types 3 and 4
+10. PCB template selection (number in the menu, sorted by filename, e.g., "1" for `pcbway_1.0mm_2-layer`, "3" for `pcbway_1.6mm_2-layer`). Only asked for project types with hardware, leave it out for the types 3 and 4
 11. Hardware documentation on the [project website](#documentation) (Y/n, default: yes). Only asked for project types with hardware, leave it out for the types 3 and 4
 12. Software documentation on the project website (Y/n, default: yes)
 13. Project description for the website (optional). Only asked if the website is used, leave it out if both answers are `n`
@@ -293,6 +293,8 @@ Template - <manufacturer>_<thickness>_<layers>-layer.kicad_pcb
 
 ### Available Templates
 
+- `Template - pcbway_1.0mm_2-layer.kicad_pcb` - PCBWay, 1.0mm thickness, 2 layers
+- `Template - pcbway_1.0mm_4-layer.kicad_pcb` - PCBWay, 1.0mm thickness, 4 layers
 - `Template - pcbway_1.6mm_2-layer.kicad_pcb` - PCBWay, 1.6mm thickness, 2 layers
 - `Template - pcbway_1.6mm_4-layer.kicad_pcb` - PCBWay, 1.6mm thickness, 4 layers
 
@@ -302,8 +304,9 @@ During project initialization, the script will:
 
 1. Scan the `Template-Project/hardware/` directory for all template files
 2. Parse the manufacturer, thickness, and layer count from each filename
-3. Present an interactive menu with available templates
+3. Present an interactive menu with the available templates, sorted by filename
 4. Copy the selected template as the base PCB file for the new project and remove the unused templates
+5. Set the board thickness in the fabrication notes of the project to the thickness of the template
 
 ### Adding Custom Templates
 
