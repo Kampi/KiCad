@@ -1,0 +1,374 @@
+(footprint "B3U-3000P"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Omron B3U-3000P tactile switch, SPST-NO, side-actuated, without ground terminal, without boss, 3 x 2.5 x 1.2 mm, https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf")
+	(tags "Omron B3U tactile switch button side-actuated SPST SMD")
+	(property "Reference" "REF**"
+		(at 0 2.5 0)
+		(layer "F.SilkS")
+		(uuid "80809a06-445c-485d-b9b3-287c5e1555bf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "B3U-3000P"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "bef921e1-41f6-4a16-98f4-577477a7fc40")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3u.pdf"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c0691a6f-7c9b-427b-9e99-17f81ef0c41a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e3d01ca1-d902-4d08-a7ca-0d7240b91ac3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.61 1.1)
+		(end -1.61 1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "154e6157-718f-4374-99e3-07395c582cd7")
+	)
+	(fp_line
+		(start -1.61 1.36)
+		(end 1.61 1.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6b6b378a-d3cb-4dc6-b4f0-bf0bffecfdf5")
+	)
+	(fp_line
+		(start 1.61 1.36)
+		(end 1.61 1.1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "aef7a19e-e4ea-45e3-b705-8c36f7ce3b1c")
+	)
+	(fp_circle
+		(center 2 1.25)
+		(end 2.06 1.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "b2ba4c69-ddb5-4480-bac0-9ca8700d5b3a")
+	)
+	(fp_line
+		(start -2.35 -1.5)
+		(end -1.1 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b9639431-2e89-4bbd-a851-3c02d2d70499")
+	)
+	(fp_line
+		(start -1.1 -1.5)
+		(end -1.1 -2.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7fce170a-466c-4cf6-b30c-0dbb3bf4565d")
+	)
+	(fp_line
+		(start -1.1 -2.2)
+		(end 1.1 -2.2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "57b3b1ff-a0a2-4e75-a6dc-05085f48bc40")
+	)
+	(fp_line
+		(start 1.1 -2.2)
+		(end 1.1 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "376e064e-1e8d-4a88-8cb5-1426dbb786d9")
+	)
+	(fp_line
+		(start 1.1 -1.5)
+		(end 2.35 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "afce67ca-b513-46e2-a06a-c37a2e715f31")
+	)
+	(fp_line
+		(start 2.35 -1.5)
+		(end 2.35 1.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7d802595-42be-4144-b70c-a5b4cccf48f5")
+	)
+	(fp_line
+		(start 2.35 1.65)
+		(end -2.35 1.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "921a3f96-9362-4975-ab37-b8b539040c45")
+	)
+	(fp_line
+		(start -2.35 1.65)
+		(end -2.35 -1.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2648e5a6-1d43-4da9-b839-965846e030af")
+	)
+	(fp_line
+		(start -1.5 -1.25)
+		(end 1.5 -1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9491055a-923b-4da5-b469-c454d921bf8b")
+	)
+	(fp_line
+		(start 1.5 -1.25)
+		(end 1.5 0.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3403a6d5-b12f-4e31-8034-44f4636684b6")
+	)
+	(fp_line
+		(start 1.5 0.85)
+		(end 1.1 1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c2936112-86c1-4e29-8955-4444124eaf64")
+	)
+	(fp_line
+		(start 1.1 1.25)
+		(end -1.5 1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8a22d137-2c8c-4724-8dca-f04d3547b399")
+	)
+	(fp_line
+		(start -1.5 1.25)
+		(end -1.5 -1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c2939215-023c-4cf7-a6a4-922f7c606b2e")
+	)
+	(fp_line
+		(start -1.5 -0.7)
+		(end -2 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4e03363b-e030-40ac-97e6-c54668c7d0b4")
+	)
+	(fp_line
+		(start -2 -0.7)
+		(end -2 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "33134293-8416-4964-b803-32b0152568fc")
+	)
+	(fp_line
+		(start -2 0.7)
+		(end -1.5 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "58814ed5-2cfd-4c67-9936-353c7a9b80b9")
+	)
+	(fp_line
+		(start 1.5 -0.7)
+		(end 2 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a98569a1-e059-4f4b-83c4-61419a07a74e")
+	)
+	(fp_line
+		(start 2 -0.7)
+		(end 2 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9be8d40d-c08b-4307-ab92-9a8417850af3")
+	)
+	(fp_line
+		(start 2 0.7)
+		(end 1.5 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "20b1aaa2-5229-4abe-ab8a-92c413ae594a")
+	)
+	(fp_line
+		(start -0.85 -1.25)
+		(end -0.85 -1.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e9c75f80-0ac5-4cbc-8234-dd96d7723b83")
+	)
+	(fp_line
+		(start -0.85 -1.65)
+		(end -0.45 -1.95)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "97c6ade9-6cec-484f-9b2e-1f2b1c02faa8")
+	)
+	(fp_line
+		(start -0.45 -1.95)
+		(end 0.45 -1.95)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8315a0df-5af3-49e1-8374-8b41d944733d")
+	)
+	(fp_line
+		(start 0.45 -1.95)
+		(end 0.85 -1.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "622060ad-8d75-4bb7-aacb-24ae66c12956")
+	)
+	(fp_line
+		(start 0.85 -1.65)
+		(end 0.85 -1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2061a86b-d22c-4135-b1cd-ee314b61ad7f")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "28d3d6fa-ff19-4bf1-bc5e-26822b274fc9")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at 1.7 0)
+		(size 0.8 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3ec67944-2020-4740-969e-a33c42ab2147")
+	)
+	(pad "2" smd rect
+		(at -1.7 0)
+		(size 0.8 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f9d2df5b-ebe7-4e99-8a65-aa7a93613beb")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_LIBRARY}/3D/Omron/B3U-3000P.stp"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
