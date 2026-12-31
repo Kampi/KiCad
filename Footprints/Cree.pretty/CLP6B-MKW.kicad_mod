@@ -1,0 +1,248 @@
+(footprint "CLP6B-MKW"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Cree LED PLCC6 3-in-1 SMD LED, 6.0 x 5.0 x 2.5 mm, for CLP6B-MKW, CLP6B-WKW and CLP6C-FKB (same package and pinout), https://downloads.cree-led.com/files/ds/h/HB-CLP6B-WKW-MKW.pdf")
+	(tags "LED warm white RGB PLCC-6 CLP6B-MKW CLP6B-WKW CLP6C-FKB")
+	(property "Reference" "REF**"
+		(at 0 -3.95 0)
+		(layer "F.SilkS")
+		(uuid "2dcb7fd7-18ce-4c46-bc64-66045b7f3d65")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CLP6B-MKW"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "bc18fc22-873f-4886-a453-1dbad89428a8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://downloads.cree-led.com/files/ds/h/HB-CLP6B-WKW-MKW.pdf"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b32fc48c-4bfc-403e-afeb-39e41859c8f2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9f3a2a89-f741-4284-a5e1-d81ee9c296d4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -4.05 -3.15)
+		(end 4 -3.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "80767bad-8eb6-4bc8-85f1-8229c75a1a31")
+	)
+	(fp_line
+		(start -4.05 -2.15)
+		(end -4.05 -3.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "970005d8-6244-4941-8b86-5bedd48041b1")
+	)
+	(fp_line
+		(start -4.05 3.15)
+		(end 4 3.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "61aaf11a-d018-4639-9635-6c4af62dcb1f")
+	)
+	(fp_line
+		(start -4 -3.25)
+		(end -4 3.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9ea2be67-4547-47cd-b60f-7a909932b8c4")
+	)
+	(fp_line
+		(start -4 3.25)
+		(end 4 3.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1e4aa32e-4b89-4609-be2e-4d52b7c195b0")
+	)
+	(fp_line
+		(start 4 -3.25)
+		(end -4 -3.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3edbcec3-c2cc-41e5-9b69-5bbfbc3ecb48")
+	)
+	(fp_line
+		(start 4 3.25)
+		(end 4 -3.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "309107a9-b1b4-447f-8d04-a78ce7e1f7b7")
+	)
+	(fp_line
+		(start -2.5 -1.9)
+		(end -1.5 -3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "856720c0-0561-4578-9519-ab82b4e5fe11")
+	)
+	(fp_line
+		(start -2.5 3)
+		(end -2.5 -1.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1780b7e5-c805-4502-ab0b-d6efa2fc6c43")
+	)
+	(fp_line
+		(start -1.5 -3)
+		(end 2.5 -3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bcbd7c0c-e6fc-460f-ac4e-acd11ce93242")
+	)
+	(fp_line
+		(start 2.5 -3)
+		(end 2.5 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0262d688-c7af-4aed-9f06-0d4039497cf5")
+	)
+	(fp_line
+		(start 2.5 3)
+		(end -2.5 3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4d912f38-861c-4cf9-ba05-86b6296d2200")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "421e41bd-1afe-4add-b136-16645b01aeb0")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0.1 0.2 0)
+		(layer "F.Fab")
+		(uuid "74b883a2-0eef-4728-914d-8cf31caf1a3c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.45 -2.1)
+		(size 2.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "179e731b-0294-4a86-875c-35dfaf4e3c7d")
+	)
+	(pad "2" smd rect
+		(at -2.45 0)
+		(size 2.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "fc376eab-f6c7-4178-bc00-de24068bcab0")
+	)
+	(pad "3" smd rect
+		(at -2.45 2.1)
+		(size 2.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4bdae928-49a4-4d56-ad2e-1855cde3ee7f")
+	)
+	(pad "4" smd rect
+		(at 2.45 2.1)
+		(size 2.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "50003a79-f845-4422-988e-1b636ff06096")
+	)
+	(pad "5" smd rect
+		(at 2.45 0)
+		(size 2.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "488367df-064a-4c64-bb87-6ea207be25b0")
+	)
+	(pad "6" smd rect
+		(at 2.45 -2.1)
+		(size 2.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c5132b4a-1dfe-465c-bdba-9b5d17ec31db")
+	)
+	(embedded_fonts no)
+	(model "${KICAD_LIBRARY}/3D/Cree/CLP6B-MKW.stp"
+		(offset
+			(xyz 0 0 2.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -90)
+		)
+	)
+)
