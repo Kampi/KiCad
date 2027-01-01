@@ -905,7 +905,7 @@ if ($FIRMWARE_PROFILE -ne 'esp-idf-component') {
 }
 if (Test-Path $DOCS_DIR) {
     $asciidocContent = @"
-= $PROJECT_NAME Documentation
+= Software documentation
 $DESIGNER <$EMAIL>
 v1.0, $(Get-Date -Format 'yyyy-MM-dd')
 :toc: left

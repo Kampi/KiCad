@@ -922,7 +922,7 @@ if [ "$FIRMWARE_PROFILE" != "esp-idf-component" ]; then
 fi
 if [ -d "$DOCS_DIR" ]; then
     cat > "$DOCS_DIR/index.adoc" << EOF
-= $PROJECT_NAME Documentation
+= Software documentation
 $DESIGNER <$EMAIL>
 v1.0, $(date +%Y-%m-%d)
 :toc: left
